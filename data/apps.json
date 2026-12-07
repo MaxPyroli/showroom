@@ -119,8 +119,7 @@
       "pitch": "Tous tes comptes au même endroit, et rien qui ne quitte ton ordinateur.",
       "chips": [
         "Windows",
-        "100 % local",
-        "Aucun pistage"
+        "100 % local"
       ],
       "links": [],
       "hero_hint": "La fenêtre principale : comptes, liste des messages, lecture",
@@ -323,8 +322,7 @@
       "pitch": "Un lecteur et éditeur de PDF, et un lecteur de pages HTML, pour Windows. Tout se passe sur ton ordinateur, même sans connexion.",
       "chips": [
         "Windows",
-        "Hors ligne",
-        "Aucun pistage"
+        "Hors ligne"
       ],
       "links": [],
       "hero_hint": "La fenêtre principale : un PDF ouvert avec ses outils",
