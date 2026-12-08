@@ -58,7 +58,7 @@ Ancien contact à **remplacer partout** : `contact@grandpaname.fun`. Grand Panam
 | Pages légales | Gabarit sobre : fond neutre, carte « En résumé » avec filet d'accent à gauche, accent de l'app |
 | Ombres | Trois niveaux (grande, moyenne, petite) définis **par thème** : profondes en sombre, douces et teintées bleu nuit en clair. Elles ne doivent jamais être coupées par un conteneur |
 | Boutons | Pilule ; au survol : léger soulèvement et reflet qui glisse ; le bouton plein prend le dégradé du titre. Écrire le survol avec `translate`/`scale` (pas `transform`, que les animations d'apparition écrasent) |
-| Séparation des apps (site) | Filet teinté de l'accent de l'app + grand numéro décoratif (01 à 06) ; en-tête dans l'ordre titre, description, étiquettes, boutons |
+| Séparation des apps (site) | Filet teinté de l'accent de l'app + grand numéro décoratif (01, 02, 03… un par app) ; en-tête dans l'ordre titre, description, étiquettes, boutons |
 | Textes | Phrases courtes, vocabulaire simple, pas de jargon ; mêmes mots pour les mêmes états (en cours, terminé, en direct, hors ligne) |
 
 ## 3 bis. Icônes : quelques idées communes, à reprendre librement
@@ -163,7 +163,7 @@ Sur le site : une app = une variable `--a`.
 
 ## 7. État de l'harmonisation (à tenir à jour)
 
-Légende : ✅ fait · 🟡 partiel · ⬜ à faire · ❌ manque important · ❓ non vérifiable. Audit des dépôts du 2026-10-28 : rapport détaillé dans `branding/audit-depots-2026-10-28.md`.
+Légende : ✅ fait · 🟡 partiel · ⬜ à faire · ❌ manque important · ❓ non vérifiable. Audit des dépôts du 2026-10-28 : rapport détaillé dans `branding/audit-depots-2026-10-28.md`. **Les lignes autres que Tool Proj et le site datent de l'audit** (mises à jour partielles depuis, d'après les derniers commits) : à revérifier dépôt par dépôt avant de s'y fier. Depuis le 2026-12-07, **plus aucune app ne répète le slogan « sans pub, sans pistage »** : celles qui l'ont encore dans l'interface, leurs fiches ou leurs consignes doivent l'enlever.
 
 | App | Contact `@panamedev.fr` | Copyright | Mention Claude | Nom | Bloc charte (consignes) | Page de confidentialité | Requêtes tiers inutiles |
 |---|---|---|---|---|---|---|---|
@@ -171,8 +171,8 @@ Légende : ✅ fait · 🟡 partiel · ⬜ à faire · ❌ manque important · �
 | Tool Proj | ✅ (v0.20.2) | ✅ | ✅ | ✅ | ✅ | ✅ `confidentialite.html` | ✅ polices et supabase-js hébergés |
 | Desk Mail | ⬜ ancien (page) | ⬜ | ❓ | ✅ | ❓ | 🟡 éditeur ✅, encore bleue | ✅ (page) / ❓ (app) |
 | Near Pass | ⬜ ancien (page) | ⬜ | ❓ | ✅ | ❓ | ⬜ | ✅ (page) / ❓ (app) |
-| Score Board | ⬜ champ vide | ⬜ | ⬜ | ❌ « PanaGames » sous l'icône Android | ⬜ | 🟡 contact vide, partage en ligne non décrit | ✅ (aucune trouvée) |
-| UrbaSim (jeu) | ⬜ aucun | ⬜ | ⬜ | ✅ | ⬜ | ❌ inexistante | ✅ (tuiles OSM : à nommer) |
+| Score Board | 🟡 identité reprise dans la version web 0.016 (28/10), à revérifier | 🟡 idem | 🟡 idem | ❌ « PanaGames » sous l'icône Android (à revérifier) | 🟡 bloc posé, **à mettre à jour** (plus de slogan) | 🟡 refaite le 28/10, à revérifier | ✅ (aucune trouvée) |
+| UrbaSim (jeu) | ⬜ à revérifier | ⬜ | ⬜ | ✅ | ⬜ | 🟡 page créée le 28/10 (identifiant `fr.panamedev.urbasim`), à revérifier | ✅ (tuiles OSM : à nommer) |
 | Open Page | ⬜ à poser | ⬜ | ⬜ | ✅ | ⬜ | ⬜ à créer | ❓ à vérifier (app) |
 | Site Showroom | ✅ | ✅ | ✅ | ✅ | — | — | ✅ polices hébergées, **aucune requête tierce** |
 
@@ -215,7 +215,9 @@ Du plus ancien au plus récent.
 - **Logo fixe et icônes qui défilent (2026-11-11)** : le logo du site ne dépend plus du nombre d'apps (six tuiles en cercle, couleurs fixes ; `LOGO_TILES` dans `scripts/build_site.py`). Animation d'accueil **inchangée** : le logo attend 0,8 s, tourne, et ses six tuiles deviennent les six premières icônes, qui se mettent en ligne. Une fois en ligne, la rangée **défile vers la gauche en boucle** (≈ 45 px/s, sans jamais s'arrêter), ce qui fait passer toutes les icônes. Écart fixe entre deux icônes (1,6 × leur largeur, jamais de chevauchement), une sur deux en haut et une sur deux en bas **sans exception, y compris à la jonction de la boucle**. La rangée **traverse toute la largeur de l'écran** (elle s'efface seulement en touchant les bords) et se répète pour que l'écran soit toujours plein ; les icônes au-delà de la sixième, ou ajoutées côté gauche, apparaissent **en fondu** au lieu de surgir d'un coup. Mouvement réduit : pas de défilement, toutes les icônes restent affichées en ligne.
 - **Passage clair ↔ sombre : lever du soleil / de la lune (2026-11-12)** : au clic sur le bouton de thème, **seul l'astre du thème qu'on va avoir est montré** (le soleil pour le clair, la lune pour le sombre). Il va **toujours de gauche à droite** : il **arrive d'en bas à gauche, monte en arc au-dessus de l'écran, et sort à droite, au milieu de la hauteur, déjà hors de l'écran** (même sur téléphone, où il est plus petit). Une lueur orangée puis bleu nuit l'accompagne, et les couleurs de la page se fondent (≈ 2 s). Le thème change au milieu du trajet ; tout est calé sur l'animation elle-même, donc un téléphone lent la joue jusqu'au bout. Mouvement réduit : bascule instantanée. Cliquer plusieurs fois de suite suit bien le dernier clic. Attention : les classes de l'animation (`sky-sun`, `sky-moon`) ne doivent jamais reprendre `.sun` / `.moon`, noms des petites icônes du bouton.
 - **Survol des icônes d'accueil (2026-11-12)** : l'ancien effet qui suivait la souris (parallaxe) est supprimé (il ne touchait que les icônes affichées au départ). À la place, **l'icône pointée grossit (×1,32) et les autres s'écartent un peu** (les voisines de 26 px, les plus lointaines à peine), pour toutes les icônes, y compris celles qui défilent. Uniquement avec une souris ; rien sur écran tactile.
+- **Identité visuelle du compte développeur (2026-11-24)** : logo 512 × 512 et bannière 4096 × 2304 pour la Play Console, en 4 moments de la journée (aube, jour, coucher, nuit) : les toits de Paris au crépuscule, une lucarne allumée par app (voir la section 13). Remplace une première piste jugée trop proche de Grand Paname.
 - **Fin du slogan « sans pub, sans pistage » partout (2026-12-07)** : l'utilisateur trouvait qu'il se répétait dans toutes les apps. Il n'est plus un slogan : l'absence de pub et de pistage reste vraie et se dit **uniquement dans la page de confidentialité** (et la déclaration « Sécurité des données » du store). Retiré du site (badge « Aucun pistage » de Desk Mail et d'Open Page) et du bloc à copier dans les consignes des apps ; les apps qui ont déjà l'ancien bloc doivent le mettre à jour et retirer la phrase de leur interface et de leurs fiches.
+- **Actualisation de la charte (2026-12-08)** : numéros de section décoratifs sans limite (plus « 01 à 06 »), état d'harmonisation signalé comme daté, section 9 complétée avec les animations actuelles du site, section 11 avec le repli de déploiement, nouvelle section 13 (identité visuelle du compte développeur). Pas encore refait (commits perdus lors d'un changement de session) : le dépôt des fiches par chaque app (`showroom/` dans le dépôt de l'app) et les liens de boutique et de téléchargement.
 - *(à compléter à chaque décision, avec la date et l'app concernée)*
 
 ## 9. Site vitrine : page unique, carrousels et captures d'écran
@@ -223,6 +225,11 @@ Du plus ancien au plus récent.
 Le site est **une seule page** (`index.html`). Chaque app y a une section avec un **carrousel** : flèches, points et balayage tactile ; à chaque diapositive, la capture d'écran change et le texte à côté aussi. Le contenu vient de `data/apps.json`, et les sections se génèrent avec `python3 scripts/build_site.py` (le workflow GitHub Pages le fait aussi à chaque déploiement).
 
 - **Thèmes** : le site suit le thème de l'utilisateur (clair ou sombre), avec un bouton pour changer. Les captures suivent aussi.
+- **Animations de l'accueil** (état au 2026-12-08) :
+  - **Introduction** : le logo (six tuiles en cercle, fixe) attend 0,8 s, tourne, puis ses tuiles deviennent les six premières icônes et se mettent en ligne ; le fond du logo grandit jusqu'à devenir le fond de la page. Rien ne l'interrompt ; elle ne se joue pas si l'adresse porte une ancre (`#…`) ni en mouvement réduit.
+  - **Rangée d'icônes** : écart fixe (1,6 × la largeur d'une icône, jamais de chevauchement), une sur deux en haut et en bas **sans exception, même à la jonction de la boucle** ; elle traverse **toute la largeur de l'écran** et défile vers la gauche en boucle (≈ 45 px/s) **sans jamais s'arrêter** ; les icônes s'effacent aux bords, et celles qui arrivent côté gauche ou après la sixième apparaissent en fondu. Mouvement réduit : rangée fixe, toutes les icônes affichées.
+  - **Survol** (souris seulement) : l'icône pointée grossit (×1,32) et les autres s'écartent un peu, y compris celles qui défilent.
+  - **Changement de thème** : lever du soleil ou de la lune (voir le journal du 2026-11-12) ; seul l'astre du thème qu'on va avoir est montré, de gauche à droite, pendant que les couleurs se fondent (≈ 2 s). Les classes de l'animation (`sky-sun`, `sky-moon`) ne doivent jamais reprendre `.sun` / `.moon`, noms des icônes du bouton.
 - **Captures** : à déposer dans `assets/shots/<slug>/`, **en deux versions** : `NN-light.jpg` (thème clair) et `NN-dark.jpg` (thème sombre). `.png` et `.webp` sont acceptés. Si une seule version existe, elle sert pour les deux thèmes ; `NN.jpg` sans suffixe sert aussi pour les deux.
 - **Numérotation** : `01` = vue d'ensemble, puis `02`, `03`… une par fonctionnalité, dans l'ordre de `features` dans `data/apps.json`.
 - **Formats** (champ `format` de chaque app dans `data/apps.json`) :
@@ -244,6 +251,7 @@ Le site est **une seule page** (`index.html`). Chaque app y a une section avec u
 - **En ligne** : `https://panamedev.fr` (hébergement OVH, Apache). `https://maxpyroli.github.io/showroom/` reste un secours.
 - **Déploiement automatique** : à chaque modification poussée sur la branche, le workflow GitHub `.github/workflows/deploy-ovh.yml` assemble le site (`python3 scripts/package.py`) et l'envoie en **SFTP** dans `www/`. Les identifiants sont des *secrets* du dépôt (`SFTP_HOST`, `SFTP_USER`, `SFTP_PASSWORD`…), jamais dans un fichier ni dans une conversation. Détails : `hosting/LISEZMOI.md`.
 - **Aucune requête tierce** : les polices (Inter, Bricolage Grotesque, GrandParis) sont dans `assets/fonts/` (licences OFL jointes) ; ne jamais remettre de lien vers Google Fonts ou un CDN.
+- **Si l'outil d'envoi ne s'installe pas** (miroirs Ubuntu de GitHub injoignables, déjà vu le 2026-11-11), le workflow envoie les fichiers avec `curl` (SFTP) au lieu de `lftp` ; en cas d'échec du déploiement, relancer le workflow depuis GitHub (« Run workflow »).
 - **Rien n'est supprimé** sur le serveur : un fichier retiré du site reste en ligne tant qu'on ne l'enlève pas à la main.
 - **Cache** : les fichiers `style.css` et `main.js` sont versionnés dans leur adresse (`?v=…`, calculé par `scripts/build_site.py`), donc une mise à jour est prise en compte tout de suite. Ne jamais publier de CSS ou de JS sans passer par le script.
 - **HTTPS forcé** (2026-10-28) : redirection active dans `hosting/.htaccess`. L'adresse `contact@panamedev.fr` existe chez OVH. Les sous-domaines suivent le nom de chaque app.
@@ -257,3 +265,22 @@ Le site est **une seule page** (`index.html`). Chaque app y a une section avec u
 - Identité à utiliser telle quelle : éditeur « Paname Dev », contact `contact@panamedev.fr`, copyright `© 2026 Paname Dev`, mention « Pensé par Paname Dev et codé par Claude » (longue) ou « Codé par Claude » (courte, à côté du ©). **Pas de slogan « sans pub, sans pistage »** dans l'interface, les pieds de page, les fiches, les badges ni les README : l'absence de pub et de pistage se dit **seulement dans la page de confidentialité** (et la déclaration « Sécurité des données » du store). Ne pas écrire « données chez toi » ni « hors-ligne » sauf si c'est exact pour l'app. Aucune requête vers un tiers pour afficher l'app : polices, bibliothèques et scripts hébergés avec l'app ; les services nécessaires (cartes, API, base de données) sont nommés dans la page de confidentialité. Toute app a une page de confidentialité, un seul nom partout et une mention de conception exacte.
 - Si l'app s'écarte de la charte, le signaler à l'utilisateur au lieu de corriger en silence ; si une décision de design est prise dans l'app, la rappeler à l'utilisateur à la fin pour qu'il la fasse noter dans la charte (section 8) depuis la conversation du showroom : une conversation d'app ne modifie pas ce dépôt.
 ```
+
+## 13. Identité visuelle du compte développeur (Play Store)
+
+Pour la fiche développeur de la Play Console : un **logo 512 × 512** (PNG) et une **bannière 4096 × 2304** (PNG, 16:9). Direction choisie le 2026-11-24 : **les toits de Paname**, volontairement différents de l'icône de Grand Paname.
+
+- **Concept** : des toits parisiens en zinc, avec leurs cheminées et leurs lucarnes, sous un ciel qui change selon l'heure. **Une fenêtre allumée = une app** : les lucarnes prennent les couleurs des apps (corail, ocre doré, turquoise, bleu, magenta, cyan, rose), éclaircies pour briller. C'est l'histoire de la marque : un développeur, des apps faites une par une.
+- **Quatre moments**, interchangeables (on choisit le logo et la bannière du même moment) :
+
+| Moment | Ciel (haut → horizon) | Astre | Tour Eiffel |
+|---|---|---|---|
+| Aube | `#3b4a8c` → `#7a6fb0` → `#e39aa6` → `#ffbf8a` → `#ffe6a8` | soleil qui se lève derrière les toits | silhouette `#8a6ca4` |
+| Jour | `#4a9be8` → `#8cc8f8` → `#cfe9ff` → `#eaf6ff` | soleil, nuages blancs | silhouette `#7a90b6` |
+| Coucher | `#2b3475` → `#6a4a98` → `#d65f82` → `#ff8d5c` → `#ffd27a` | gros soleil qui descend | silhouette `#5b3e86` |
+| Nuit | `#0b1033` → `#272367` → `#6c3f86` → `#d9667a` → `#f6b27a` | croissant de lune, étoiles | ambre `#d9aa62` (éclairée) |
+
+- **Le logo** : un grand toit mansardé au premier plan avec **trois lucarnes allumées** (corail, cyan, ocre), deux cheminées, l'astre du moment, des toits lointains derrière. Pleine page, sans coins arrondis (Play l'affiche en **rond** : tout le dessin reste dans le cercle central). Lisible jusqu'à 32 px grâce aux trois fenêtres colorées.
+- **La bannière** : trois couches de toits (lointains clairs et brumeux, puis plus foncés), des lucarnes allumées aux couleurs des apps, la tour Eiffel à droite (profil exact : piliers évasés, trois plateformes, aiguille et lanterne), **« Paname Dev »** (Bricolage Grotesque 800) et la phrase « Des apps faites pour l'utilisateur, par un utilisateur. » (Inter 500) **au centre**, dans la zone que Play recadre peu. Texte blanc sur les ciels sombres, bleu marine `#10234f` le jour.
+- **Poids** : logo ≈ 60 à 75 Ko, bannière ≈ 0,9 à 1,3 Mo.
+- **Où sont les fichiers** : remis à l'auteur (archive `paname-dev-play-store.zip`) ; le script de génération n'est pas dans le dépôt. Si ces fichiers doivent y être gardés, les déposer dans `branding/play-store/`.
