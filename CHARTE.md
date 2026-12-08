@@ -15,16 +15,15 @@ Dépôt de référence : `MaxPyroli/showroom` (le site vitrine contient la mise 
 | Adresse de chaque app | **Toute app web migre vers son sous-domaine de `panamedev.fr`**, qui porte le nom de l'app : `toolproj.panamedev.fr`, `urbasim.panamedev.fr`, etc. (enregistrement DNS créé chez OVH, domaine personnalisé réglé chez l'hébergeur de l'app). L'ancienne adresse (`github.io`, `grandpaname.fun`…) redirige vers la nouvelle. **À migrer** : liens dans l'app, README, pages légales, fiche du store, site vitrine ; attention, les clés d'accès (passkeys) sont liées au domaine et sont à recréer |
 | Contact | **`contact@panamedev.fr`** : adresse unique, partout. **La boîte existe déjà chez OVH : rien à créer.** Il suffit de l'écrire dans l'app, ses pages et ses fiches |
 | Copyright | **`© 2026 Paname Dev`** : l'année de première publication, puis `© 2026–<année en cours>` ; jamais l'année seule en dur sans raison |
-| Mention de conception | **Version longue** (à propos, README, store) : `Pensé par Paname Dev et codé par Claude` ; **version courte** (pieds de page, à côté du copyright) : `Codé par Claude` (Claude, par Anthropic) |
+| Mention de conception | **Une seule formule : `Codé par Claude, pensé par Paname Dev`** (Claude, par Anthropic). **Avec modération** : à quelques endroits « signature » seulement, une fois par endroit : écran « À propos » / Paramètres, pied de page (site, page de confidentialité), bas du README, description du store. Jamais dans l'interface courante ni à chaque écran |
 | Promesse | **Pas de slogan répété.** Aucune de nos apps n'a de pub ni de pistage, mais on ne le martèle pas : on le dit **à un seul endroit**, la page de confidentialité (et la déclaration « Sécurité des données » du store), là où c'est un fait précis et vérifiable. Pas dans l'interface, les pieds de page, les fiches du site, les badges ni les README. « Données chez toi », « hors-ligne », « zéro serveur » : seulement app par app, quand c'est exact |
 | Langue | Français, tutoiement, ton simple et direct |
 
 Ancien contact à **remplacer partout** : `contact@grandpaname.fun`. Grand Paname quitte son ancien domaine ; le nom de l'app, lui, ne change pas.
 
-### Les deux lignes types
+### La ligne type
 
-- Pied de page / README : `© 2026 Paname Dev · Codé par Claude · contact@panamedev.fr`
-- Écran « À propos » / store / texte plus long : `© 2026 Paname Dev · Pensé par Paname Dev et codé par Claude`
+- Pied de page / README / « À propos » : `© 2026 · Codé par Claude, pensé par Paname Dev · contact@panamedev.fr` (la formule nomme déjà l'éditeur). Dans la **page de confidentialité**, la rubrique « Éditeur » garde `Paname Dev` en toutes lettres.
 
 ## 2. Où ça doit apparaître (liste de contrôle par app)
 
@@ -35,7 +34,7 @@ Ancien contact à **remplacer partout** : `contact@grandpaname.fun`. Grand Panam
 - [ ] **Écran « À propos » / Paramètres** de l'app : version, ligne de crédit (section 1), lien confidentialité, contact.
 - [ ] **Page de confidentialité** : rubrique « Contact » = `contact@panamedev.fr`, pied de page = ligne de crédit, date de mise à jour.
 - [ ] **README du dépôt** : en bas, la ligne de crédit.
-- [ ] **Fiche du store** (Play Store, etc.) : e-mail de contact du développeur, mention « Pensé par Paname Dev et codé par Claude » dans la description longue, lien de confidentialité.
+- [ ] **Fiche du store** (Play Store, etc.) : e-mail de contact du développeur, mention « Codé par Claude, pensé par Paname Dev » dans la description longue (une seule fois), lien de confidentialité.
 - [ ] **Site / PWA** (si applicable) : pied de page, `<meta name="author">`, manifeste.
 - [ ] **Licence** : si une licence existe, le titulaire est `Paname Dev`.
 - [ ] **Fichier de consignes Claude du dépôt** (`CLAUDE.md` ou `AGENTS.md`) : contient le bloc de la section 12.
@@ -54,7 +53,7 @@ Ancien contact à **remplacer partout** : `contact@grandpaname.fun`. Grand Panam
 | Pages légales obligatoires | **Toute app a une page de confidentialité**, même courte : éditeur (Paname Dev), contact, ce qui est stocké et où, services tiers utilisés (nommés), date de mise à jour (à changer à chaque modification) |
 | Nom | **Un seul nom partout** : sous l'icône du téléphone, fiche de store, README, interface, thème et dépôt. Exemple à corriger : « PanaGames » → « Score Board » |
 | Identifiant technique | Pour une app **pas encore publiée**, un identifiant de la forme `fr.panamedev.<app>` (**adopté**, 2026-10-28) ; il ne peut plus changer après la première publication. Les apps déjà publiées gardent le leur (ex. Grand Paname : `fun.grandpaname.app`) |
-| Mention de conception | **Exacte** : « Pensé par Paname Dev et codé par Claude » (longue), « Codé par Claude » (courte, à côté du © Paname Dev) ; si un autre outil a réellement contribué, on le dit (Grand Paname n'a plus de trace de Gemini : il n'affichera que Claude) |
+| Mention de conception | **Exacte** : « Codé par Claude, pensé par Paname Dev » (formule unique, avec modération) ; si un autre outil a réellement contribué, on le dit (Grand Paname n'a plus de trace de Gemini : il n'affichera que Claude) |
 | Pages légales | Gabarit sobre : fond neutre, carte « En résumé » avec filet d'accent à gauche, accent de l'app |
 | Ombres | Trois niveaux (grande, moyenne, petite) définis **par thème** : profondes en sombre, douces et teintées bleu nuit en clair. Elles ne doivent jamais être coupées par un conteneur |
 | Boutons | Pilule ; au survol : léger soulèvement et reflet qui glisse ; le bouton plein prend le dégradé du titre. Écrire le survol avec `translate`/`scale` (pas `transform`, que les animations d'apparition écrasent) |
@@ -218,6 +217,7 @@ Du plus ancien au plus récent.
 - **Identité visuelle du compte développeur (2026-11-24)** : logo 512 × 512 et bannière 4096 × 2304 pour la Play Console, en 4 moments de la journée (aube, jour, coucher, nuit) : les toits de Paris au crépuscule, une lucarne allumée par app (voir la section 13). Remplace une première piste jugée trop proche de Grand Paname.
 - **Fin du slogan « sans pub, sans pistage » partout (2026-12-07)** : l'utilisateur trouvait qu'il se répétait dans toutes les apps. Il n'est plus un slogan : l'absence de pub et de pistage reste vraie et se dit **uniquement dans la page de confidentialité** (et la déclaration « Sécurité des données » du store). Retiré du site (badge « Aucun pistage » de Desk Mail et d'Open Page) et du bloc à copier dans les consignes des apps ; les apps qui ont déjà l'ancien bloc doivent le mettre à jour et retirer la phrase de leur interface et de leurs fiches.
 - **Actualisation de la charte (2026-12-08)** : numéros de section décoratifs sans limite (plus « 01 à 06 »), état d'harmonisation signalé comme daté, section 9 complétée avec les animations actuelles du site, section 11 avec le repli de déploiement, nouvelle section 13 (identité visuelle du compte développeur). Pas encore refait (commits perdus lors d'un changement de session) : le dépôt des fiches par chaque app (`showroom/` dans le dépôt de l'app) et les liens de boutique et de téléchargement.
+- **Une seule mention, avec modération (2026-12-08)** : la formule devient **« Codé par Claude, pensé par Paname Dev »**, à la place des deux versions (longue et courte). Elle remplace aussi, comme « chose à mettre partout », le slogan retiré le 2026-12-07 : mais **à quelques endroits seulement** (à propos, pied de page, README, description du store), jamais à chaque écran. Appliquée au site vitrine et à Tool Proj ; les autres apps doivent la reprendre.
 - *(à compléter à chaque décision, avec la date et l'app concernée)*
 
 ## 9. Site vitrine : page unique, carrousels et captures d'écran
@@ -262,7 +262,7 @@ Le site est **une seule page** (`index.html`). Chaque app y a une section avec u
 ```md
 ## Charte Paname Dev
 - La charte commune est dans `MaxPyroli/showroom`, fichier `CHARTE.md` (lien brut, branche de travail actuelle : https://raw.githubusercontent.com/MaxPyroli/showroom/claude/modest-babbage-vp5jts/CHARTE.md ; remplacer par `main` quand la branche sera fusionnée). La lire au début d'une tâche qui touche à l'interface, aux textes, aux pages légales, au README ou au store.
-- Identité à utiliser telle quelle : éditeur « Paname Dev », contact `contact@panamedev.fr`, copyright `© 2026 Paname Dev`, mention « Pensé par Paname Dev et codé par Claude » (longue) ou « Codé par Claude » (courte, à côté du ©). **Pas de slogan « sans pub, sans pistage »** dans l'interface, les pieds de page, les fiches, les badges ni les README : l'absence de pub et de pistage se dit **seulement dans la page de confidentialité** (et la déclaration « Sécurité des données » du store). Ne pas écrire « données chez toi » ni « hors-ligne » sauf si c'est exact pour l'app. Aucune requête vers un tiers pour afficher l'app : polices, bibliothèques et scripts hébergés avec l'app ; les services nécessaires (cartes, API, base de données) sont nommés dans la page de confidentialité. Toute app a une page de confidentialité, un seul nom partout et une mention de conception exacte.
+- Identité à utiliser telle quelle : éditeur « Paname Dev », contact `contact@panamedev.fr`, copyright `© 2026 Paname Dev`, mention « Codé par Claude, pensé par Paname Dev » (formule unique, à quelques endroits « signature » seulement : à propos, pied de page, README, description du store). **Pas de slogan « sans pub, sans pistage »** dans l'interface, les pieds de page, les fiches, les badges ni les README : l'absence de pub et de pistage se dit **seulement dans la page de confidentialité** (et la déclaration « Sécurité des données » du store). Ne pas écrire « données chez toi » ni « hors-ligne » sauf si c'est exact pour l'app. Aucune requête vers un tiers pour afficher l'app : polices, bibliothèques et scripts hébergés avec l'app ; les services nécessaires (cartes, API, base de données) sont nommés dans la page de confidentialité. Toute app a une page de confidentialité, un seul nom partout et une mention de conception exacte.
 - Si l'app s'écarte de la charte, le signaler à l'utilisateur au lieu de corriger en silence ; si une décision de design est prise dans l'app, la rappeler à l'utilisateur à la fin pour qu'il la fasse noter dans la charte (section 8) depuis la conversation du showroom : une conversation d'app ne modifie pas ce dépôt.
 ```
 
