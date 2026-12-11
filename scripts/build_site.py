@@ -22,6 +22,37 @@ APPS = json.loads((ROOT / "data" / "apps.json").read_text(encoding="utf-8"))["ap
 e = html.escape
 
 
+# Boutons d'accès standard (un par type) : site web, Google Play, téléchargement pour Windows.
+# Dans `links` d'une app : { "kind": "web" | "play" | "windows" | "project", "url": "https://…" } ;
+# facultatifs : label (remplace le titre), sub (remplace le sous-titre), version, size (« 24 Mo »), soon (true = « Bientôt », sans lien).
+_I = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'
+GET_KINDS = {
+    "web": ("Ouvrir l'app", "Dans ton navigateur", f'<svg {_I}><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>'),
+    "play": ("Google Play", "Android", f'<svg {_I}><path d="M6 3.5v17l14-8.5z" fill="currentColor" stroke-width="1.5"/></svg>'),
+    "windows": ("Télécharger", "Windows", f'<svg {_I}><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>'),
+}
+
+
+def get_button(l):
+    """Un lien d'accès : bouton standard à deux lignes (titre + sous-titre) selon son type ; « project » reste un bouton discret."""
+    kind = l.get("kind")
+    if kind not in GET_KINDS:        # ancien format (label seul) ou bouton discret
+        label = l.get("label") or "Ouvrir ↗"
+        cls = "ghost" if l.get("ghost") or kind == "project" else "app-btn"
+        label = label if label.rstrip().endswith("↗") else label + " ↗"
+        return f'<a class="btn {cls}" href="{e(l["url"])}" target="_blank" rel="noopener">{e(label)}</a>'
+    title, sub, icon = GET_KINDS[kind]
+    title = l.get("label") or title
+    if l.get("sub"):
+        sub = l["sub"]
+    elif kind == "windows":
+        sub = " · ".join(["Windows"] + ([f"v{l['version']}"] if l.get("version") else []) + ([l["size"]] if l.get("size") else []))
+    body = f'{icon}<span><b>{e(title)}</b><small>{e(sub)}</small></span>'
+    if l.get("soon") or not l.get("url"):
+        return f'<span class="btn get get-{kind} soon" aria-disabled="true">{icon}<span><b>Bientôt</b><small>{e(sub)}</small></span></span>'
+    return f'<a class="btn get get-{kind} app-btn" href="{e(l["url"])}" target="_blank" rel="noopener">{body}</a>'
+
+
 EXTS = ("jpg", "jpeg", "png", "webp")
 
 
@@ -80,9 +111,7 @@ def section(app, index):
         </div>
       </article>''')
         dots.append(f'<button class="dot" type="button" aria-label="Aller à : {e(f["title"])}"></button>')
-    links = "".join(
-        f'<a class="btn {"ghost" if l.get("ghost") else "app-btn"}" href="{e(l["url"])}" target="_blank" rel="noopener">{e(l["label"])}</a>'
-        for l in app["links"])
+    links = "".join(get_button(l) for l in app["links"])
     links += "".join(f'<a class="btn ghost" href="{e(l["url"])}" target="_blank" rel="noopener">{e(l["label"])} ↗</a>' for l in app["legal"])
     chips = "".join(f"<span>{e(c)}</span>" for c in app["chips"])
     btn_ink = f";--btn-ink:{app['btn_text']}" if app.get("btn_text") else ""

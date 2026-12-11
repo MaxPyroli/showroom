@@ -18,7 +18,8 @@
       ],
       "links": [
         {
-          "label": "Voir le projet ↗",
+          "kind": "project",
+          "label": "Voir le projet",
           "url": "https://github.com/MaxPyroli/grand-paname-app"
         }
       ],
@@ -72,7 +73,7 @@
       ],
       "links": [
         {
-          "label": "Ouvrir l'app ↗",
+          "kind": "web",
           "url": "https://toolproj.panamedev.fr/"
         }
       ],
@@ -217,13 +218,13 @@
       ],
       "links": [
         {
-          "label": "Ouvrir l'app ↗",
+          "kind": "web",
           "url": "https://scoreboard.panamedev.fr/"
         },
         {
-          "label": "Voir le projet ↗",
+          "kind": "project",
           "url": "https://github.com/MaxPyroli/Score-Board",
-          "ghost": true
+          "label": "Voir le projet"
         }
       ],
       "hero_hint": "L'accueil avec les jeux",
@@ -275,13 +276,14 @@
       ],
       "links": [
         {
-          "label": "Jouer ↗",
+          "kind": "web",
+          "label": "Jouer",
           "url": "https://urbasim.panamedev.fr/"
         },
         {
-          "label": "Voir l'outil d'origine ↗",
-          "url": "https://maxpyroli.github.io/urbasim/",
-          "ghost": true
+          "kind": "project",
+          "label": "Voir l'outil d'origine",
+          "url": "https://maxpyroli.github.io/urbasim/"
         }
       ],
       "hero_hint": "L'écran d'accueil du jeu (version bureau)",
