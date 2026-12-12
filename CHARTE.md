@@ -218,7 +218,7 @@ Du plus ancien au plus récent.
 - **Fin du slogan « sans pub, sans pistage » partout (2026-12-07)** : l'utilisateur trouvait qu'il se répétait dans toutes les apps. Il n'est plus un slogan : l'absence de pub et de pistage reste vraie et se dit **uniquement dans la page de confidentialité** (et la déclaration « Sécurité des données » du store). Retiré du site (badge « Aucun pistage » de Desk Mail et d'Open Page) et du bloc à copier dans les consignes des apps ; les apps qui ont déjà l'ancien bloc doivent le mettre à jour et retirer la phrase de leur interface et de leurs fiches.
 - **Actualisation de la charte (2026-12-08)** : numéros de section décoratifs sans limite (plus « 01 à 06 »), état d'harmonisation signalé comme daté, section 9 complétée avec les animations actuelles du site, section 11 avec le repli de déploiement, nouvelle section 13 (identité visuelle du compte développeur). Pas encore refait (commits perdus lors d'un changement de session) : le dépôt des fiches par chaque app (`showroom/` dans le dépôt de l'app) et les liens de boutique et de téléchargement.
 - **Une seule mention, avec modération (2026-12-08)** : la formule devient **« Codé par Claude, pensé par Paname Dev »**, à la place des deux versions (longue et courte). Elle remplace aussi, comme « chose à mettre partout », le slogan retiré le 2026-12-07 : mais **à quelques endroits seulement** (à propos, pied de page, README, description du store), jamais à chaque écran. Appliquée au site vitrine et à Tool Proj ; les autres apps doivent la reprendre.
-- **Boutons d'accès standard (2026-12-11)** : trois types de bouton identiques pour toutes les apps (web, Google Play, téléchargement Windows) + « Bientôt » ; voir section 14.
+- **Boutons d'accès standard (2026-12-11)** : trois types de bouton identiques pour toutes les apps (web, Google Play, téléchargement Windows) + « Bientôt » ; voir section 14. Ajoutés le même jour : téléchargement direct depuis les releases GitHub (version et taille automatiques) et bouton « Rejoindre la bêta ».
 - *(à compléter à chaque décision, avec la date et l'app concernée)*
 
 ## 9. Site vitrine : page unique, carrousels et captures d'écran
@@ -295,11 +295,14 @@ Chaque app a **un bouton d'accès du même type que sa plateforme**, toujours le
 | `web` | web-app : lien direct | **Ouvrir l'app** · Dans ton navigateur | globe |
 | `play` | app mobile : fiche Google Play | **Google Play** · Android | triangle Play |
 | `windows` | app PC : téléchargement direct du `.exe` / `.msi` | **Télécharger** · Windows · v1.4.0 · 38 Mo | flèche de téléchargement |
+| `beta` | app Android en test : rejoindre la bêta (lien d'inscription au test Google Play) | **Rejoindre la bêta** · Android · accès anticipé | fiole |
 | `project` | lien secondaire (dépôt, outil d'origine) | libellé libre ↗ | (bouton discret) |
 
 - Champs : `kind`, `url` ; facultatifs `label`, `sub`, `version`, `size`, `soon`. Sans `url` ou avec `"soon": true`, le bouton est grisé et affiche **« Bientôt »**.
 - Une app peut cumuler plusieurs boutons (ex. web + Google Play).
 - **Téléchargement direct** : lien vers le fichier lui-même, pas vers une page. Convention conseillée : GitHub Releases, `https://github.com/<compte>/<dépôt>/releases/latest/download/<fichier>` (le nom du fichier reste identique d'une version à l'autre).
+- **Téléchargement direct depuis GitHub** (app PC) : au lieu d'une `url`, donner `"github":"compte/dépôt"` et `"file":"NomDuFichier.exe"`. Le bouton pointe vers `…/releases/latest/download/<fichier>` (toujours la dernière version, le fichier part tout de suite, sans ouvrir de page) ; la **version et la taille sont lues sur la release** à chaque construction du site. Sans `file`, le premier `.exe`/`.msi` de la release est pris. Si GitHub est injoignable au moment de la construction, le lien de repli (`file` exact) est gardé. Le dépôt doit être public (ou la release publiée sur un dépôt public).
+- **Bêta** : `{"kind":"beta","url":"<lien d'inscription au test fermé Google Play>"}` ; sans lien, rien n'est affiché tant que le test n'est pas ouvert.
 - Ne jamais inventer un lien : tant qu'il n'est pas confirmé, ne rien mettre (ou `soon`).
 - Exemple : `{"kind":"windows","url":"https://github.com/…/releases/latest/download/DeskMail-Setup.exe","version":"1.4.0","size":"38 Mo"}`.
 

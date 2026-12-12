@@ -14,7 +14,9 @@ import html
 import hashlib
 import json
 import math
+import os
 import re
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,8 +31,46 @@ _I = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" str
 GET_KINDS = {
     "web": ("Ouvrir l'app", "Dans ton navigateur", f'<svg {_I}><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>'),
     "play": ("Google Play", "Android", f'<svg {_I}><path d="M6 3.5v17l14-8.5z" fill="currentColor" stroke-width="1.5"/></svg>'),
+    "beta": ("Rejoindre la bêta", "Android · accès anticipé", f'<svg {_I}><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>'),
     "windows": ("Télécharger", "Windows", f'<svg {_I}><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>'),
 }
+
+
+def latest_release(repo):
+    """Dernière release GitHub publique : (version, [(nom, url, octets)]) ou None si injoignable."""
+    req = urllib.request.Request(f"https://api.github.com/repos/{repo}/releases/latest",
+                                 headers={"Accept": "application/vnd.github+json", "User-Agent": "paname-dev-showroom"})
+    if os.environ.get("GITHUB_TOKEN"):
+        req.add_header("Authorization", "Bearer " + os.environ["GITHUB_TOKEN"])
+    try:
+        d = json.load(urllib.request.urlopen(req, timeout=15))
+    except Exception as ex:
+        print(f"  ! release de {repo} illisible ({ex.__class__.__name__}) : lien de repli utilisé")
+        return None
+    return d.get("tag_name", "").lstrip("v"), [(a["name"], a["browser_download_url"], a["size"]) for a in d.get("assets", [])]
+
+
+def resolve_github(l):
+    """Téléchargement direct depuis GitHub : {"kind":"windows","github":"compte/dépôt","file":"App-Setup.exe"}.
+    Le lien « releases/latest/download/<fichier> » pointe toujours vers la dernière version ;
+    la version et la taille sont lues sur la release au moment de la construction du site."""
+    l = dict(l)
+    repo = l.get("github")
+    if not repo:
+        return l
+    rel = latest_release(repo)
+    asset = None
+    if rel:
+        pat = re.compile(l.get("file") or r"\.(exe|msi)$", re.I)
+        asset = next(((n, u, z) for n, u, z in rel[1] if pat.search(n)), None)
+    if asset:
+        l.setdefault("version", rel[0])
+        l.setdefault("size", f"{round(asset[2] / 1048576)} Mo")
+        l["url"] = f"https://github.com/{repo}/releases/latest/download/{asset[0]}"
+    elif l.get("file") and not re.search(r"[\\*+?^$()|\[\]]", l["file"]):
+        l["url"] = f"https://github.com/{repo}/releases/latest/download/{l['file']}"
+    l["direct"] = bool(l.get("url"))
+    return l
 
 
 def get_button(l):
@@ -41,6 +81,7 @@ def get_button(l):
         cls = "ghost" if l.get("ghost") or kind == "project" else "app-btn"
         label = label if label.rstrip().endswith("↗") else label + " ↗"
         return f'<a class="btn {cls}" href="{e(l["url"])}" target="_blank" rel="noopener">{e(label)}</a>'
+    l = resolve_github(l)
     title, sub, icon = GET_KINDS[kind]
     title = l.get("label") or title
     if l.get("sub"):
@@ -50,6 +91,8 @@ def get_button(l):
     body = f'{icon}<span><b>{e(title)}</b><small>{e(sub)}</small></span>'
     if l.get("soon") or not l.get("url"):
         return f'<span class="btn get get-{kind} soon" aria-disabled="true">{icon}<span><b>Bientôt</b><small>{e(sub)}</small></span></span>'
+    if l.get("direct") or kind == "windows":     # téléchargement direct : pas de nouvel onglet
+        return f'<a class="btn get get-{kind} app-btn" href="{e(l["url"])}" download rel="noopener">{body}</a>'
     return f'<a class="btn get get-{kind} app-btn" href="{e(l["url"])}" target="_blank" rel="noopener">{body}</a>'
 
 
