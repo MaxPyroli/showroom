@@ -326,7 +326,22 @@
         "Windows",
         "Hors ligne"
       ],
-      "links": [],
+      "links": [
+        {
+          "kind": "windows",
+          "github": "MaxPyroli/open-page",
+          "file": "OpenPage-Setup-x64.exe",
+          "arch": "x64"
+        },
+        {
+          "kind": "windows",
+          "github": "MaxPyroli/open-page",
+          "file": "OpenPage-Setup-arm64.exe",
+          "secondary": true,
+          "arch": "ARM64",
+          "label": "Version ARM64"
+        }
+      ],
       "hero_hint": "La fenêtre principale : un PDF ouvert avec ses outils",
       "features": [
         {
@@ -350,7 +365,12 @@
           "hint": "L'écran d'accueil de l'application"
         }
       ],
-      "legal": [],
+      "legal": [
+        {
+          "label": "Politique de confidentialité",
+          "url": "legal/open-page.html"
+        }
+      ],
       "tile": "#0a8ca9"
     }
   ]

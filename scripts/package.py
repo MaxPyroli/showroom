@@ -25,6 +25,7 @@ for name in ("index.html", "style.css", "main.js"):
 shutil.copytree(ROOT / "assets", SITE / "assets", ignore=shutil.ignore_patterns(".gitkeep"))
 (SITE / "branding").mkdir()
 shutil.copy(ROOT / "branding" / "charte-paname-dev.html", SITE / "branding" / "charte-paname-dev.html")
+shutil.copytree(ROOT / "legal", SITE / "legal")
 shutil.copy(ROOT / "hosting" / ".htaccess", SITE / ".htaccess")
 
 archive = DIST / "panamedev-site.zip"

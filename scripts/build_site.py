@@ -87,12 +87,12 @@ def get_button(l):
     if l.get("sub"):
         sub = l["sub"]
     elif kind == "windows":
-        sub = " · ".join(["Windows"] + ([f"v{l['version']}"] if l.get("version") else []) + ([l["size"]] if l.get("size") else []))
+        sub = " · ".join(["Windows"] + ([l["arch"]] if l.get("arch") else []) + ([f"v{l['version']}"] if l.get("version") else []) + ([l["size"]] if l.get("size") else []))
     body = f'{icon}<span><b>{e(title)}</b><small>{e(sub)}</small></span>'
     if l.get("soon") or not l.get("url"):
         return f'<span class="btn get get-{kind} soon" aria-disabled="true">{icon}<span><b>Bientôt</b><small>{e(sub)}</small></span></span>'
     if l.get("direct") or kind == "windows":     # téléchargement direct : pas de nouvel onglet
-        return f'<a class="btn get get-{kind} app-btn" href="{e(l["url"])}" download rel="noopener">{body}</a>'
+        return f'<a class="btn get get-{kind} {"alt" if l.get("secondary") else "app-btn"}" href="{e(l["url"])}" download rel="noopener">{body}</a>'
     return f'<a class="btn get get-{kind} app-btn" href="{e(l["url"])}" target="_blank" rel="noopener">{body}</a>'
 
 
