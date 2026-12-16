@@ -1,8 +1,18 @@
 {
   "_aide": "Les apps qui déposent leur fiche dans un dossier showroom/ de leur propre dépôt. Ajouter une app = une ligne : \"slug\": {\"repo\": \"compte/dépôt\", \"branch\": \"branche par défaut\"}. Si la branche est omise, la branche par défaut du dépôt est lue. Voir CHARTE.md, section 15.",
   "apps": {
-    "tool-proj": { "repo": "MaxPyroli/Tool-Proj", "branch": "claude/app-project-tracker-0h71xn" },
-    "open-page": { "repo": "MaxPyroli/open-page" },
-    "grand-paname": { "repo": "MaxPyroli/grand-paname-app" }
+    "tool-proj": {
+      "repo": "MaxPyroli/Tool-Proj",
+      "branch": "claude/app-project-tracker-0h71xn"
+    },
+    "open-page": {
+      "repo": "MaxPyroli/open-page"
+    },
+    "grand-paname": {
+      "repo": "MaxPyroli/grand-paname-app"
+    },
+    "scoreboard": {
+      "repo": "MaxPyroli/Score-Board"
+    }
   }
 }
