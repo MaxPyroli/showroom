@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 SITE = DIST / "site"
 
-for script in ("build_site.py", "build_charte.py"):
+for script in ("fetch_apps.py", "build_site.py", "build_charte.py"):
     subprocess.run([sys.executable, str(ROOT / "scripts" / script)], check=True)
 
 shutil.rmtree(DIST, ignore_errors=True)
@@ -26,6 +26,8 @@ shutil.copytree(ROOT / "assets", SITE / "assets", ignore=shutil.ignore_patterns(
 (SITE / "branding").mkdir()
 shutil.copy(ROOT / "branding" / "charte-paname-dev.html", SITE / "branding" / "charte-paname-dev.html")
 shutil.copytree(ROOT / "legal", SITE / "legal")
+for page in sorted((ROOT / "assets" / "remote").glob("*/confidentialite.html")):   # pages de confidentialité déposées par les apps
+    shutil.copy(page, SITE / "legal" / f"{page.parent.name}.html")
 shutil.copy(ROOT / "hosting" / ".htaccess", SITE / ".htaccess")
 
 archive = DIST / "panamedev-site.zip"

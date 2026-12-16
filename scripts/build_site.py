@@ -21,6 +21,28 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 APPS = json.loads((ROOT / "data" / "apps.json").read_text(encoding="utf-8"))["apps"]
+
+
+def merge_remote(apps):
+    """Fiches déposées par les apps (data/remote/<slug>.json, voir fetch_apps.py) : elles remplacent les champs de l'entrée locale."""
+    remote = ROOT / "data" / "remote"
+    known = {a["slug"] for a in apps}
+    for f in sorted(remote.glob("*.json")) if remote.is_dir() else []:
+        card = json.loads(f.read_text(encoding="utf-8"))
+        card.pop("privacy_page", None)
+        slug = card["slug"]
+        page = ROOT / "assets" / "remote" / slug / "confidentialite.html"
+        if page.exists():                         # page de confidentialité déposée : elle devient le lien légal
+            card["legal"] = [{"label": "Politique de confidentialité", "url": f"legal/{slug}.html"}]
+        if slug in known:
+            next(a for a in apps if a["slug"] == slug).update(card)
+        else:
+            card.setdefault("legal", [])
+            apps.append(card)
+        print(f"  fiche de l'app « {slug} » prise dans son dépôt")
+
+
+merge_remote(APPS)
 e = html.escape
 
 
@@ -102,9 +124,10 @@ EXTS = ("jpg", "jpeg", "png", "webp")
 def find(app, stem, theme):
     """assets/shots/<slug>/<stem>-<theme>.<ext> ou <stem>.<ext>, s'il existe."""
     for name in (f"{stem}-{theme}", stem):
-        for ext in EXTS:
-            if (ROOT / "assets" / "shots" / app["slug"] / f"{name}.{ext}").exists():
-                return f"assets/shots/{app['slug']}/{name}.{ext}"
+        for base in ("shots-remote", "shots"):        # les captures déposées par l'app passent d'abord
+            for ext in EXTS:
+                if (ROOT / "assets" / base / app["slug"] / f"{name}.{ext}").exists():
+                    return f"assets/{base}/{app['slug']}/{name}.{ext}"
     return None
 
 
@@ -238,6 +261,6 @@ src = re.sub(r'src="main\.js(\?v=\w+)?"', lambda m: f'src="main.js?v={version("m
 def _img(m):
     f = ROOT / m.group(1)
     return f"{m.group(1)}?v={version(m.group(1))}" if f.is_file() else m.group(0)
-src = re.sub(r"(assets/(?:img|shots)/[^\"'\s)?]+\.(?:png|jpe?g|webp|svg))(?:\?v=\w+)?", _img, src)
+src = re.sub(r"(assets/(?:img|shots|shots-remote)/[^\"'\s)?]+\.(?:png|jpe?g|webp|svg))(?:\?v=\w+)?", _img, src)
 index.write_text(src, encoding="utf-8")
 print(f"index.html : {len(APPS)} apps, {sum(len(a['features']) + 1 for a in APPS)} diapositives")

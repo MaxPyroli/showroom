@@ -5,6 +5,8 @@ name: Déploiement OVH
 on:
   push:
     branches: [main, "claude/**"]
+  schedule:
+    - cron: "17 3 * * *"      # chaque nuit : relit les fiches « showroom/ » des apps
   workflow_dispatch:
 
 permissions:
@@ -25,6 +27,8 @@ jobs:
 
       - name: Assembler le site
         if: env.HAS_FTP == 'true' || env.HAS_SFTP == 'true'
+        env:
+          SHOWROOM_TOKEN: ${{ secrets.SHOWROOM_TOKEN }}   # facultatif : lecture des dépôts d'apps privés
         run: |
           pip install --quiet pillow
           python3 scripts/package.py

@@ -218,6 +218,7 @@ Du plus ancien au plus récent.
 - **Fin du slogan « sans pub, sans pistage » partout (2026-12-07)** : l'utilisateur trouvait qu'il se répétait dans toutes les apps. Il n'est plus un slogan : l'absence de pub et de pistage reste vraie et se dit **uniquement dans la page de confidentialité** (et la déclaration « Sécurité des données » du store). Retiré du site (badge « Aucun pistage » de Desk Mail et d'Open Page) et du bloc à copier dans les consignes des apps ; les apps qui ont déjà l'ancien bloc doivent le mettre à jour et retirer la phrase de leur interface et de leurs fiches.
 - **Actualisation de la charte (2026-12-08)** : numéros de section décoratifs sans limite (plus « 01 à 06 »), état d'harmonisation signalé comme daté, section 9 complétée avec les animations actuelles du site, section 11 avec le repli de déploiement, nouvelle section 13 (identité visuelle du compte développeur). Pas encore refait (commits perdus lors d'un changement de session) : le dépôt des fiches par chaque app (`showroom/` dans le dépôt de l'app) et les liens de boutique et de téléchargement.
 - **Une seule mention, avec modération (2026-12-08)** : la formule devient **« Codé par Claude, pensé par Paname Dev »**, à la place des deux versions (longue et courte). Elle remplace aussi, comme « chose à mettre partout », le slogan retiré le 2026-12-07 : mais **à quelques endroits seulement** (à propos, pied de page, README, description du store), jamais à chaque écran. Appliquée au site vitrine et à Tool Proj ; les autres apps doivent la reprendre.
+- **Fiches déposées par chaque app (2026-12-16)** : chaque conversation d'app règle sa page (type, nom, captures, boutons, confidentialité) dans le dossier `showroom/` de son dépôt ; le site la relit à chaque mise en ligne et chaque nuit (section 15). `fetch_apps.py`, `data/sources.json`.
 - **Boutons d'accès standard (2026-12-11)** : trois types de bouton identiques pour toutes les apps (web, Google Play, téléchargement Windows) + « Bientôt » ; voir section 14. Ajoutés le même jour : téléchargement direct depuis les releases GitHub (version et taille automatiques) et bouton « Rejoindre la bêta ».
 - **Open Page (2026-12-14)** : boutons de téléchargement direct depuis les releases du dépôt `MaxPyroli/open-page` (**x64** en principal, **ARM64** en secondaire, fichiers `OpenPage-Setup-x64.exe` / `-arm64.exe`) ; page de confidentialité hébergée sur le site (`legal/open-page.html`, copie de `public/confidentialite.html` du dépôt de l'app, à recopier quand elle change). **Habillage de l'installeur** : bandeau en cyan foncé `#046378` portant l'icône de l'app.
 - *(à compléter à chaque décision, avec la date et l'app concernée)*
@@ -265,6 +266,7 @@ Le site est **une seule page** (`index.html`). Chaque app y a une section avec u
 ## Charte Paname Dev
 - La charte commune est dans `MaxPyroli/showroom`, fichier `CHARTE.md` (lien brut, branche de travail actuelle : https://raw.githubusercontent.com/MaxPyroli/showroom/claude/modest-babbage-vp5jts/CHARTE.md ; remplacer par `main` quand la branche sera fusionnée). La lire au début d'une tâche qui touche à l'interface, aux textes, aux pages légales, au README ou au store.
 - Identité à utiliser telle quelle : éditeur « Paname Dev », contact `contact@panamedev.fr`, copyright `© 2026 Paname Dev`, mention « Codé par Claude, pensé par Paname Dev » (formule unique, à quelques endroits « signature » seulement : à propos, pied de page, README, description du store). **Pas de slogan « sans pub, sans pistage »** dans l'interface, les pieds de page, les fiches, les badges ni les README : l'absence de pub et de pistage se dit **seulement dans la page de confidentialité** (et la déclaration « Sécurité des données » du store). Ne pas écrire « données chez toi » ni « hors-ligne » sauf si c'est exact pour l'app. Aucune requête vers un tiers pour afficher l'app : polices, bibliothèques et scripts hébergés avec l'app ; les services nécessaires (cartes, API, base de données) sont nommés dans la page de confidentialité. Toute app a une page de confidentialité, un seul nom partout et une mention de conception exacte.
+- **Vitrine** : le dossier `showroom/` du dépôt de l'app (`app.json`, `icon.png`, `shots/`, `privacy_page`) règle la page de l'app sur https://panamedev.fr : le site le relit à chaque mise en ligne et chaque nuit. Le tenir à jour quand le nom, le type, la couleur, les fonctionnalités, les liens (site, Google Play, bêta, téléchargement), l'icône, les captures ou la page de confidentialité changent. Mode d'emploi : `showroom/LISEZMOI.md` et section 15 de la charte (`MaxPyroli/showroom`). Fiche invalide = le site garde la version précédente.
 - Si l'app s'écarte de la charte, le signaler à l'utilisateur au lieu de corriger en silence ; si une décision de design est prise dans l'app, la rappeler à l'utilisateur à la fin pour qu'il la fasse noter dans la charte (section 8) depuis la conversation du showroom : une conversation d'app ne modifie pas ce dépôt.
 ```
 
@@ -307,3 +309,26 @@ Chaque app a **un bouton d'accès du même type que sa plateforme**, toujours le
 - Ne jamais inventer un lien : tant qu'il n'est pas confirmé, ne rien mettre (ou `soon`).
 - Exemple : `{"kind":"windows","url":"https://github.com/…/releases/latest/download/DeskMail-Setup.exe","version":"1.4.0","size":"38 Mo"}`.
 
+
+## 15. Fiche de l'app déposée par l'app elle-même (dossier `showroom/`)
+
+Chaque conversation d'app peut régler **sa propre page** du site (nom, type, couleurs, textes, captures, boutons, confidentialité) **sans toucher à ce dépôt** : elle tient à jour un dossier `showroom/` dans le dépôt de son app. Le site le relit à **chaque mise en ligne et chaque nuit** (≈ 3 h). Rien à publier à la main.
+
+**Branchement (ici, une fois par app)** : une ligne dans `data/sources.json` : `"slug": {"repo": "compte/dépôt", "branch": "…"}` (branche facultative = branche par défaut). Branchées aujourd'hui : `tool-proj`, `open-page`, `grand-paname`. Les autres apps (Score Board, UrbaSim, Desk Mail, Near Pass) s'ajoutent quand leur dépôt est connu. Tant qu'une app n'a pas de dossier `showroom/`, sa fiche reste celle de `data/apps.json`.
+
+**Contenu du dossier `showroom/` dans le dépôt de l'app**
+
+| Fichier | Rôle |
+|---|---|
+| `app.json` | La fiche (champs ci-dessous) |
+| `icon.png` | Icône 512 × 512, PNG, moins de 1 Mo |
+| `shots/` | Captures d'écran, citées dans `shots` |
+| `LISEZMOI.md` | Mode d'emploi (facultatif) |
+
+**Champs de `app.json`** (tous obligatoires sauf mention) : `slug` (ne change jamais), `name`, `tag` (le type : « Productivité », « Windows »…), `tagline` (120 car.), `pitch` (300), `accent` (`#rrggbb`, **la couleur de la palette §3 bis**), `glow`, `tile`, `btn_text` (facultatifs), `format` (`phone` | `window` | `duo`), `chips` (4 textes courts au plus), `hero_hint`, `features` (1 à 8 : `title`, `text`, `hint`), `links` (boutons d'accès, voir §14 : `kind` = `web`, `play`, `beta`, `windows`, `project`), `legal` (liens externes), `shots` (noms de fichiers), `privacy_page` (facultatif : chemin d'un `.html` **depuis la racine du dépôt**, ex. `public/confidentialite.html` ; le site le republie sur `panamedev.fr/legal/<slug>.html` et le bouton « Politique de confidentialité » pointe dessus, donc **plus de copie à tenir à la main**).
+
+**Captures** (`shots/`) : `01-light.jpg` / `01-dark.jpg` = vue d'ensemble, `02-…` = 2ᵉ fonctionnalité, etc. Format `duo` : `01-desktop-light.jpg`, `01-desktop-dark.jpg`, `01-mobile-light.jpg`, `01-mobile-dark.jpg`. JPG, PNG ou WebP, 2,5 Mo au plus chacune.
+
+**Sécurité et garde-fous** : le site ne lit que `showroom/` (et la page de confidentialité citée), jamais de code. Fiche **invalide** (champ manquant, couleur mal écrite, lien non https, fichier trop gros) = **on garde la version précédente** et le site ne casse pas ; l'erreur est lisible dans le journal de l'action GitHub. Les textes sont échappés, les liens doivent être en `https://`. Dépôt d'app **privé** : le site ne peut le lire qu'avec un secret GitHub `SHOWROOM_TOKEN` (jeton en lecture seule, à créer par l'utilisateur, jamais dans une conversation) ; sinon la fiche locale est gardée.
+
+**Ce que l'app ne règle pas** : l'ordre des apps sur le site, les décors dessinés du site, la charte elle-même (ce dépôt). Une décision de design prise dans l'app se rappelle à l'utilisateur pour qu'il la fasse noter ici.

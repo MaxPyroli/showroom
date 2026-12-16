@@ -1,2 +1,6 @@
 dist/
 __pycache__/
+data/remote/
+assets/img/remote-*
+assets/shots-remote/
+assets/remote/
