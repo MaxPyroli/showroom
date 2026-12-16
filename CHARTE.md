@@ -314,7 +314,7 @@ Chaque app a **un bouton d'accès du même type que sa plateforme**, toujours le
 
 Chaque conversation d'app peut régler **sa propre page** du site (nom, type, couleurs, textes, captures, boutons, confidentialité) **sans toucher à ce dépôt** : elle tient à jour un dossier `showroom/` dans le dépôt de son app. Le site le relit à **chaque mise en ligne et chaque nuit** (≈ 3 h). Rien à publier à la main.
 
-**Branchement (ici, une fois par app)** : une ligne dans `data/sources.json` : `"slug": {"repo": "compte/dépôt", "branch": "…"}` (branche facultative = branche par défaut). Branchées aujourd'hui : `tool-proj`, `open-page`, `grand-paname`. Les autres apps (Score Board, UrbaSim, Desk Mail, Near Pass) s'ajoutent quand leur dépôt est connu. Tant qu'une app n'a pas de dossier `showroom/`, sa fiche reste celle de `data/apps.json`.
+**Branchement (ici, une fois par app)** : une ligne dans `data/sources.json` : `"slug": {"repo": "compte/dépôt", "branch": "…"}` (branche facultative = branche par défaut). Branchées aujourd'hui : `tool-proj`, `open-page`, `grand-paname`, `scoreboard`, `urbasim`. Score Board (`Score-Board`) et UrbaSim (`UrbasimGame`) sont branchées aussi. Desk Mail et Near Pass n'ont pas de dépôt d'app : leurs dépôts `panamail-pages` et `nearpass-site` ne servent que de pages de confidentialité (liens dans `data/apps.json`), leur fiche reste celle de `data/apps.json`. Tant qu'une app n'a pas de dossier `showroom/`, sa fiche reste celle de `data/apps.json`.
 
 **Contenu du dossier `showroom/` dans le dépôt de l'app**
 

@@ -13,6 +13,9 @@
     },
     "scoreboard": {
       "repo": "MaxPyroli/Score-Board"
+    },
+    "urbasim": {
+      "repo": "MaxPyroli/UrbasimGame"
     }
   }
 }
