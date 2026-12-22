@@ -57,7 +57,7 @@ Ancien contact à **remplacer partout** : `contact@grandpaname.fun`. Grand Panam
 | Pages légales | Gabarit sobre : fond neutre, carte « En résumé » avec filet d'accent à gauche, accent de l'app |
 | Ombres | Trois niveaux (grande, moyenne, petite) définis **par thème** : profondes en sombre, douces et teintées bleu nuit en clair. Elles ne doivent jamais être coupées par un conteneur |
 | Boutons | Pilule ; au survol : léger soulèvement et reflet qui glisse ; le bouton plein prend le dégradé du titre. Écrire le survol avec `translate`/`scale` (pas `transform`, que les animations d'apparition écrasent) |
-| Séparation des apps (site) | Filet teinté de l'accent de l'app + grand numéro décoratif (01, 02, 03… un par app) ; en-tête dans l'ordre titre, description, étiquettes, boutons |
+| Séparation des apps (site) | Filet teinté de l'accent de l'app + grand logo de l'app à côté de l'en-tête (ordinateur ; a remplacé le numéro décoratif le 2026-12-22) ; en-tête dans l'ordre titre, description, étiquettes, boutons |
 | Textes | Phrases courtes, vocabulaire simple, pas de jargon ; mêmes mots pour les mêmes états (en cours, terminé, en direct, hors ligne) |
 
 ## 3 bis. Icônes : quelques idées communes, à reprendre librement
@@ -194,7 +194,7 @@ Du plus ancien au plus récent.
 
 **2026-10-28**
 - Ombres : trois niveaux définis par thème (voir section 3) ; le carrousel ne les rogne plus. Zone de survol du carrousel invisible aux clics (elle recouvrait les boutons de l'en-tête : correctif).
-- En-tête de chaque app : titre puis description, dans la colonne du texte ; filet teinté et grand numéro décoratif entre les apps.
+- En-tête de chaque app : titre puis description, dans la colonne du texte ; filet teinté entre les apps et grand logo de l'app à côté de l'en-tête (sur ordinateur ; sur téléphone, la petite icône près du type suffit).
 - Boutons : soulèvement, reflet qui glisse, dégradé du titre sur le bouton plein (avec `translate`/`scale`).
 - Maquette Tool Proj interactive : on coche le rond d'un post-it pour le barrer, et inversement ; tableau à plat (l'inclinaison 3D décalait les clics).
 - Indicateur de défilement de l'accueil : un simple chevron animé, discret, sans pastille ; plus bas.
@@ -220,6 +220,8 @@ Du plus ancien au plus récent.
 - **Actualisation de la charte (2026-12-08)** : numéros de section décoratifs sans limite (plus « 01 à 06 »), état d'harmonisation signalé comme daté, section 9 complétée avec les animations actuelles du site, section 11 avec le repli de déploiement, nouvelle section 13 (identité visuelle du compte développeur). Pas encore refait (commits perdus lors d'un changement de session) : le dépôt des fiches par chaque app (`showroom/` dans le dépôt de l'app) et les liens de boutique et de téléchargement.
 - **Une seule mention, avec modération (2026-12-08)** : la formule devient **« Codé par Claude, pensé par Paname Dev »**, à la place des deux versions (longue et courte). Elle remplace aussi, comme « chose à mettre partout », le slogan retiré le 2026-12-07 : mais **à quelques endroits seulement** (à propos, pied de page, README, description du store), jamais à chaque écran. Appliquée au site vitrine et à Tool Proj ; les autres apps doivent la reprendre.
 - **NASFlix Player (2026-12-22)** : app branchée sur sa fiche `showroom/` (`MaxPyroli/nasflix-player`, branche `main`). Elle **garde un accent rouge `#ff2d3d`** : écart assumé à la charte (le rouge y est normalement réservé aux problèmes), décidé par l'auteur ; le vérificateur de palette ne le compte pas. Les autres règles de la charte s'appliquent.
+- **Bouton Microsoft Store (2026-12-22)** : type `msstore` (« Microsoft Store · Windows ») ; tout lien vers `apps.microsoft.com` prend automatiquement ce bouton (section 14).
+- **Logo à la place du numéro (2026-12-22)** : sur le site, le grand numéro (01, 02…) à côté de chaque app est remplacé par son logo, avec une ombre à sa couleur.
 - **Guide des apps et page des ressources (2026-12-22)** : `GUIDE-APPS.md` (mode d'emploi pas à pas pour régler la page d'une app) et une page d'accueil `https://panamedev.fr/branding/` qui liste la charte et le guide avec leur **date de dernière modification** et les **derniers changements** (lus dans ce journal : toute puce `- **Titre (AAAA-MM-JJ)**` apparaît). Adresses stables, y compris en Markdown brut pour les conversations de Claude (`/branding/CHARTE.md`, `/branding/GUIDE-APPS.md`). Le bloc de la section 12 pointe désormais sur ces adresses.
 - **Fiches déposées par chaque app (2026-12-16)** : chaque conversation d'app règle sa page (type, nom, captures, boutons, confidentialité) dans le dossier `showroom/` de son dépôt ; le site la relit à chaque mise en ligne et chaque nuit (section 15). `fetch_apps.py`, `data/sources.json`.
 - **Boutons d'accès standard (2026-12-11)** : trois types de bouton identiques pour toutes les apps (web, Google Play, téléchargement Windows) + « Bientôt » ; voir section 14. Ajoutés le même jour : téléchargement direct depuis les releases GitHub (version et taille automatiques) et bouton « Rejoindre la bêta ».
@@ -303,6 +305,7 @@ Chaque app a **un bouton d'accès du même type que sa plateforme**, toujours le
 | `web` | web-app : lien direct | **Ouvrir l'app** · Dans ton navigateur | globe |
 | `play` | app mobile : fiche Google Play | **Google Play** · Android | triangle Play |
 | `windows` | app PC : téléchargement direct du `.exe` / `.msi` | **Télécharger** · Windows · v1.4.0 · 38 Mo | flèche de téléchargement |
+| `msstore` | app PC publiée sur le Microsoft Store : `url` de la fiche (`https://apps.microsoft.com/detail/…`) | **Microsoft Store** · Windows | quatre carrés |
 | `beta` | app Android en test : rejoindre la bêta (lien d'inscription au test Google Play) | **Rejoindre la bêta** · Android · accès anticipé | fiole |
 | `project` | lien secondaire (dépôt, outil d'origine) | libellé libre ↗ | (bouton discret) |
 
@@ -330,7 +333,7 @@ Chaque conversation d'app peut régler **sa propre page** du site (nom, type, co
 | `shots/` | Captures d'écran, citées dans `shots` |
 | `LISEZMOI.md` | Mode d'emploi (facultatif) |
 
-**Champs de `app.json`** (tous obligatoires sauf mention) : `slug` (ne change jamais), `name`, `tag` (le type : « Productivité », « Windows »…), `tagline` (120 car.), `pitch` (300), `accent` (`#rrggbb`, **la couleur de la palette §3 bis**), `glow`, `tile`, `btn_text` (facultatifs), `format` (`phone` | `window` | `duo`), `chips` (4 textes courts au plus), `hero_hint`, `features` (1 à 8 : `title`, `text`, `hint`), `links` (boutons d'accès, voir §14 : `kind` = `web`, `play`, `beta`, `windows`, `project`), `legal` (liens externes), `shots` (noms de fichiers), `privacy_page` (facultatif : chemin d'un `.html` **depuis la racine du dépôt**, ex. `public/confidentialite.html` ; le site le republie sur `panamedev.fr/legal/<slug>.html` et le bouton « Politique de confidentialité » pointe dessus, donc **plus de copie à tenir à la main**).
+**Champs de `app.json`** (tous obligatoires sauf mention) : `slug` (ne change jamais), `name`, `tag` (le type : « Productivité », « Windows »…), `tagline` (120 car.), `pitch` (300), `accent` (`#rrggbb`, **la couleur de la palette §3 bis**), `glow`, `tile`, `btn_text` (facultatifs), `format` (`phone` | `window` | `duo`), `chips` (4 textes courts au plus), `hero_hint`, `features` (1 à 8 : `title`, `text`, `hint`), `links` (boutons d'accès, voir §14 : `kind` = `web`, `play`, `beta`, `windows`, `msstore`, `project`), `legal` (liens externes), `shots` (noms de fichiers), `privacy_page` (facultatif : chemin d'un `.html` **depuis la racine du dépôt**, ex. `public/confidentialite.html` ; le site le republie sur `panamedev.fr/legal/<slug>.html` et le bouton « Politique de confidentialité » pointe dessus, donc **plus de copie à tenir à la main**).
 
 **Captures** (`shots/`) : **il y a un emplacement de plus que de fonctionnalités** (le n° 01 est la vue d'ensemble) ; un emplacement sans capture affiche « Capture à ajouter » sur le site, donc **fournir 1 + N captures** pour N fonctionnalités (le journal de l'action GitHub signale les emplacements manquants). Une capture claire et une sombre sont préférables ; une seule (`NN.png`) sert aux deux thèmes. `01-light.jpg` / `01-dark.jpg` = vue d'ensemble, `02-…` = 2ᵉ fonctionnalité, etc. Format `duo` : `01-desktop-light.jpg`, `01-desktop-dark.jpg`, `01-mobile-light.jpg`, `01-mobile-dark.jpg`. JPG, PNG ou WebP, 2,5 Mo au plus chacune.
 

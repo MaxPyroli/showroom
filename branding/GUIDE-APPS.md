@@ -75,6 +75,7 @@ Un bouton par façon d'obtenir l'app, toujours le même dessin. Ne mets **que** 
 |---|---|
 | Une **web-app** (lien direct) | `{ "kind": "web", "url": "https://…" }` |
 | Une **app Android** (fiche Google Play) | `{ "kind": "play", "url": "https://play.google.com/store/apps/details?id=…" }` |
+| Une app Windows sur le **Microsoft Store** | `{ "kind": "msstore", "url": "https://apps.microsoft.com/detail/…" }` |
 | Une **bêta Android** (test fermé) | `{ "kind": "beta", "url": "<lien d'inscription au test>" }` |
 | Une **app Windows** (téléchargement direct) | `{ "kind": "windows", "github": "MaxPyroli/ton-depot", "file": "App-Setup.exe" }` |
 | Une 2ᵉ version Windows (ARM64…) | idem, avec `"secondary": true`, `"arch": "ARM64"`, `"label": "Version ARM64"` |

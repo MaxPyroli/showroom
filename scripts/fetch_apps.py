@@ -28,7 +28,7 @@ OUT = ROOT / "data" / "remote"
 TOKEN = os.environ.get("SHOWROOM_TOKEN") or ""
 
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
-KINDS = {"web", "play", "beta", "windows", "project"}
+KINDS = {"web", "play", "beta", "windows", "msstore", "project"}
 FORMATS = {"phone", "window", "duo"}
 IMG_EXT = {".jpg", ".jpeg", ".png", ".webp"}
 MAX_ICON, MAX_SHOT, MAX_PAGE = 1_000_000, 2_500_000, 100_000

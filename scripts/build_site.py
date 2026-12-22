@@ -53,6 +53,7 @@ _I = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" str
 GET_KINDS = {
     "web": ("Ouvrir l'app", "Dans ton navigateur", f'<svg {_I}><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>'),
     "play": ("Google Play", "Android", f'<svg {_I}><path d="M6 3.5v17l14-8.5z" fill="currentColor" stroke-width="1.5"/></svg>'),
+    "msstore": ("Microsoft Store", "Windows", f'<svg {_I}><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="currentColor" stroke="none"/></svg>'),
     "beta": ("Rejoindre la bêta", "Android · accès anticipé", f'<svg {_I}><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>'),
     "windows": ("Télécharger", "Windows", f'<svg {_I}><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>'),
 }
@@ -98,6 +99,9 @@ def resolve_github(l):
 def get_button(l):
     """Un lien d'accès : bouton standard à deux lignes (titre + sous-titre) selon son type ; « project » reste un bouton discret."""
     kind = l.get("kind")
+    if "apps.microsoft.com/" in (l.get("url") or ""):      # un lien vers la boutique Microsoft prend toujours le bouton dédié
+        l = {**l, "kind": "msstore", "label": None}
+        kind = "msstore"
     if kind not in GET_KINDS:        # ancien format (label seul) ou bouton discret
         label = l.get("label") or "Ouvrir ↗"
         cls = "ghost" if l.get("ghost") or kind == "project" else "app-btn"
