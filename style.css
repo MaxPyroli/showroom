@@ -356,3 +356,9 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
 .btn.get.soon{opacity:.6;cursor:default;pointer-events:none;background:var(--card);color:var(--fg);border-color:var(--line);box-shadow:none}
 .btn.get.alt{background:var(--card);color:var(--fg);border:1px solid var(--line);box-shadow:none}
 .btn.get.alt:hover{border-color:var(--accent);color:var(--accent)}
+.links-more{flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap}
+.links-more .btn{padding:8px 15px;font-size:.84rem}
+.links-more .btn.get{padding:6px 15px 6px 12px;gap:9px}
+.links-more .btn.get svg{width:17px;height:17px}
+.links-more .btn.get b{font-size:.84rem}
+.links-more .btn.get small{font-size:.66rem}

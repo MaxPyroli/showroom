@@ -104,7 +104,7 @@ def get_button(l):
         kind = "msstore"
     if kind not in GET_KINDS:        # ancien format (label seul) ou bouton discret
         label = l.get("label") or "Ouvrir ↗"
-        cls = "ghost" if l.get("ghost") or kind == "project" else "app-btn"
+        cls = "ghost" if l.get("ghost") or l.get("secondary") or kind == "project" else "app-btn"
         label = label if label.rstrip().endswith("↗") else label + " ↗"
         return f'<a class="btn {cls}" href="{e(l["url"])}" target="_blank" rel="noopener">{e(label)}</a>'
     l = resolve_github(l)
@@ -119,7 +119,28 @@ def get_button(l):
         return f'<span class="btn get get-{kind} soon" aria-disabled="true">{icon}<span><b>Bientôt</b><small>{e(sub)}</small></span></span>'
     if l.get("direct") or kind == "windows":     # téléchargement direct : pas de nouvel onglet
         return f'<a class="btn get get-{kind} {"alt" if l.get("secondary") else "app-btn"}" href="{e(l["url"])}" download rel="noopener">{body}</a>'
-    return f'<a class="btn get get-{kind} app-btn" href="{e(l["url"])}" target="_blank" rel="noopener">{body}</a>'
+    return f'<a class="btn get get-{kind} {"alt" if l.get("secondary") else "app-btn"}" href="{e(l["url"])}" target="_blank" rel="noopener">{body}</a>'
+
+
+def is_store(l):
+    """Un lien de boutique utilisable (Google Play, Microsoft Store) : il passe avant tous les autres."""
+    url = l.get("url") or ""
+    return bool(url) and not l.get("soon") and (l.get("kind") in ("play", "msstore") or "apps.microsoft.com/" in url)
+
+
+def access_links(app):
+    """Les boutons d'une app. S'il y a un lien de boutique, il est seul sur la première ligne ;
+    tous les autres (y compris les liens légaux) passent en dessous, plus petits."""
+    stores = [l for l in app["links"] if is_store(l)]
+    others = [l for l in app["links"] if not is_store(l)]
+    if stores:
+        others = [{**l, "secondary": True} for l in others]
+    legal = "".join(f'<a class="btn ghost" href="{e(l["url"])}" target="_blank" rel="noopener">{e(l["label"])} ↗</a>' for l in app["legal"])
+    rest = "".join(get_button(l) for l in others) + legal
+    if not stores:
+        return rest
+    main = "".join(get_button({**l, "secondary": False}) for l in stores)
+    return main + (f'<div class="links-more">{rest}</div>' if rest else "")
 
 
 EXTS = ("jpg", "jpeg", "png", "webp")
@@ -181,8 +202,7 @@ def section(app, index):
         </div>
       </article>''')
         dots.append(f'<button class="dot" type="button" aria-label="Aller à : {e(f["title"])}"></button>')
-    links = "".join(get_button(l) for l in app["links"])
-    links += "".join(f'<a class="btn ghost" href="{e(l["url"])}" target="_blank" rel="noopener">{e(l["label"])} ↗</a>' for l in app["legal"])
+    links = access_links(app)
     chips = "".join(f"<span>{e(c)}</span>" for c in app["chips"])
     btn_ink = f";--btn-ink:{app['btn_text']}" if app.get("btn_text") else ""
     title_style = f' style="font-family:\'{app["title_font"]}\',var(--display);font-weight:700;letter-spacing:0;font-size:clamp(2.1rem,4.4vw,3.6rem)"' if app.get("title_font") else ""

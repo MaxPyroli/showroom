@@ -82,6 +82,7 @@ Un bouton par façon d'obtenir l'app, toujours le même dessin. Ne mets **que** 
 | Un lien discret (code source, outil d'origine) | `{ "kind": "project", "label": "Code source", "url": "https://…" }` |
 
 - **Téléchargement Windows** : le bouton pointe vers la **dernière release** GitHub et le fichier part tout de suite, sans ouvrir de page. La version et la taille sont lues sur la release. Donne `file` = le nom **exact** du fichier de la release, identique d'une version à l'autre (ex. `OpenPage-Setup-x64.exe`). Le dépôt doit être public.
+- **Le store passe en premier** : avec un lien `play` ou `msstore`, ce bouton est le seul en grand ; les autres (téléchargement, code source, confidentialité) s'affichent plus petits en dessous, automatiquement.
 - Un bouton **sans lien** ou avec `"soon": true` s'affiche grisé « Bientôt » : à n'utiliser que si Max le demande.
 - Les `url` commencent toujours par `https://`.
 
