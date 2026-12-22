@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Ressources pour les apps · Paname Dev</title>
+<style>
+  :root{--page:#f6f3ee;--card:#fff;--text:#2b2623;--muted:#776c63;--line:#e6dfd6;--accent:#e8604c}
+  @media (prefers-color-scheme:dark){:root{--page:#16141a;--card:#211e27;--text:#f3ede6;--muted:#a59fae;--line:#35303d}}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--page);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
+  main{max-width:1000px;margin:0 auto;padding:56px 20px 96px}
+  h1{font-size:2.2rem;letter-spacing:-.02em;line-height:1.15}
+  h2{font-size:1.35rem;margin:60px 0 6px;letter-spacing:-.01em}
+  h3{font-size:1rem;margin:26px 0 8px}
+  p{max-width:68ch}
+  .lead{color:var(--muted);margin-top:8px}
+  .note{color:var(--muted);font-size:.88rem;margin-top:8px}
+  code{font:.85em ui-monospace,Menlo,Consolas,monospace;background:rgba(127,127,127,.15);padding:1px 6px;border-radius:6px}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin-top:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+  .sw{height:74px;border-radius:11px;display:flex;align-items:flex-end;padding:7px 9px;font-weight:700;font-size:.8rem;margin-bottom:8px}
+  .pair{display:flex;gap:5px;margin-bottom:8px}.pair .sw{flex:1;margin:0;height:64px}
+  .card b{display:block;font-size:.9rem}.card small{color:var(--muted);font-size:.78rem}
+  .tag{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:1px 8px;border-radius:99px;margin-left:4px;vertical-align:middle}
+  .ok{background:#cdeccb;color:#1c5a1a}.try{background:#ffe9a6;color:#6a5200}.hold{background:#dfe3ff;color:#2a3180}
+  @media (prefers-color-scheme:dark){.ok{background:#1f4a1d;color:#bff0bb}.try{background:#5a4700;color:#ffe9a6}.hold{background:#2a2f6a;color:#cfd4ff}}
+  .row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;margin-top:14px}
+  .icon{width:96px;height:96px;border-radius:22%;display:block}
+  figure{margin:0;text-align:center;font-size:.85rem}figure figcaption{margin-top:6px}figure small{display:block;color:var(--muted);font-size:.74rem}
+  .sizes{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-top:10px}
+  .anat{display:grid;gap:26px;grid-template-columns:260px 1fr;align-items:center;margin-top:14px}
+  @media (max-width:680px){.anat{grid-template-columns:1fr}}
+  .box{position:relative;width:260px;height:260px}
+  .box img{width:100%;height:100%;border-radius:22%;display:block}
+  .box .m{position:absolute;inset:12%;border:2px dashed #fff;opacity:.9}
+  table{border-collapse:collapse;width:100%;margin-top:12px;font-size:.92rem}
+  td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:.8rem}
+  table.gp i{display:inline-block;width:16px;height:16px;border-radius:5px;border:1px solid rgba(127,127,127,.4);vertical-align:-3px;margin-right:7px}
+  .shapes{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .s-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;max-width:230px;font-size:.9rem}
+  .s-pill{display:inline-block;padding:10px 22px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600}
+  .s-pill.g{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .s-chip{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:600;color:#a63a2b;background:rgba(232,96,76,.15);border:1px solid rgba(232,96,76,.4)}
+  @media (prefers-color-scheme:dark){.s-chip{color:#f4a89b}}
+  ul.q{list-style:none;padding:0;margin-top:12px;display:grid;gap:10px}
+  ul.q li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;max-width:72ch}
+  ul.q b{display:block;margin-bottom:2px}
+  .quote{border-left:4px solid var(--accent);padding:6px 14px;margin-top:12px;max-width:62ch;background:var(--card);border-radius:0 12px 12px 0}
+</style>
+<style>
+  .stamp{margin-top:10px;font-size:.92rem;color:var(--muted)}.stamp b{color:var(--text)}
+  .news{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-top:18px;max-width:72ch}
+  .news ul{margin:8px 0 0;padding-left:18px}.news li{margin:3px 0;font-size:.92rem}
+  pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow:auto;margin-top:12px;font-size:.82rem;line-height:1.5}
+  pre code{background:none;padding:0}
+  main ul,main ol{margin:10px 0 0 22px;max-width:72ch}main li{margin:4px 0}
+  main p{margin-top:10px}main a{color:var(--accent)}
+  .md{overflow-wrap:anywhere}.md table{display:block;overflow-x:auto}
+  .hub{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:18px}
+  .hub a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--text)}
+  .hub a b{display:block;font-size:1.02rem}.hub a span{display:block;color:var(--muted);font-size:.86rem;margin-top:4px}
+  .hub a:hover{border-color:var(--accent)}
+</style></head><body><main class="md">
+<h1>Ressources pour les apps</h1>
+<p class="lead">Tout ce qu'il faut pour qu'une app Paname Dev reste dans l'air de famille et règle sa propre page. Ces pages se mettent à jour toutes seules : la date de chaque document est indiquée.</p>
+<p class="stamp">Dernière modification : <b>22 décembre 2026</b></p><div class="news"><b>Derniers changements</b><ul><li><b>22 décembre 2026</b> · NASFlix Player</li><li><b>22 décembre 2026</b> · Guide des apps et page des ressources</li><li><b>16 décembre 2026</b> · Fiches déposées par chaque app</li><li><b>14 décembre 2026</b> · Open Page</li><li><b>11 décembre 2026</b> · Boutons d&#x27;accès standard</li><li><b>8 décembre 2026</b> · Une seule mention, avec modération</li></ul><p class="note">Le détail complet est dans le journal de <code>CHARTE.md</code> (section 8).</p></div><div class="hub"><a href="charte-paname-dev.html"><b>Charte Paname Dev</b><span>Identité, palette, formes, journal des décisions</span><span>Modifié le 22 décembre 2026</span></a><a href="guide-apps.html"><b>Guide des apps</b><span>Régler la page de ton app : fiche, boutons, captures, confidentialité</span><span>Modifié le 22 décembre 2026</span></a><a href="CHARTE.md"><b>Charte en Markdown</b><span>Le texte complet, à donner tel quel à Claude</span><span>Modifié le 22 décembre 2026</span></a><a href="GUIDE-APPS.md"><b>Guide en Markdown</b><span>Le mode d'emploi, à donner tel quel à Claude</span><span>Modifié le 22 décembre 2026</span></a></div>
+<p class="note" style="margin-top:28px">© 2026 · Codé par Claude, pensé par Paname Dev · contact@panamedev.fr</p>
+</main></body></html>

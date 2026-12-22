@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Guide des apps · Paname Dev</title>
+<style>
+  :root{--page:#f6f3ee;--card:#fff;--text:#2b2623;--muted:#776c63;--line:#e6dfd6;--accent:#e8604c}
+  @media (prefers-color-scheme:dark){:root{--page:#16141a;--card:#211e27;--text:#f3ede6;--muted:#a59fae;--line:#35303d}}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--page);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
+  main{max-width:1000px;margin:0 auto;padding:56px 20px 96px}
+  h1{font-size:2.2rem;letter-spacing:-.02em;line-height:1.15}
+  h2{font-size:1.35rem;margin:60px 0 6px;letter-spacing:-.01em}
+  h3{font-size:1rem;margin:26px 0 8px}
+  p{max-width:68ch}
+  .lead{color:var(--muted);margin-top:8px}
+  .note{color:var(--muted);font-size:.88rem;margin-top:8px}
+  code{font:.85em ui-monospace,Menlo,Consolas,monospace;background:rgba(127,127,127,.15);padding:1px 6px;border-radius:6px}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin-top:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+  .sw{height:74px;border-radius:11px;display:flex;align-items:flex-end;padding:7px 9px;font-weight:700;font-size:.8rem;margin-bottom:8px}
+  .pair{display:flex;gap:5px;margin-bottom:8px}.pair .sw{flex:1;margin:0;height:64px}
+  .card b{display:block;font-size:.9rem}.card small{color:var(--muted);font-size:.78rem}
+  .tag{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:1px 8px;border-radius:99px;margin-left:4px;vertical-align:middle}
+  .ok{background:#cdeccb;color:#1c5a1a}.try{background:#ffe9a6;color:#6a5200}.hold{background:#dfe3ff;color:#2a3180}
+  @media (prefers-color-scheme:dark){.ok{background:#1f4a1d;color:#bff0bb}.try{background:#5a4700;color:#ffe9a6}.hold{background:#2a2f6a;color:#cfd4ff}}
+  .row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;margin-top:14px}
+  .icon{width:96px;height:96px;border-radius:22%;display:block}
+  figure{margin:0;text-align:center;font-size:.85rem}figure figcaption{margin-top:6px}figure small{display:block;color:var(--muted);font-size:.74rem}
+  .sizes{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-top:10px}
+  .anat{display:grid;gap:26px;grid-template-columns:260px 1fr;align-items:center;margin-top:14px}
+  @media (max-width:680px){.anat{grid-template-columns:1fr}}
+  .box{position:relative;width:260px;height:260px}
+  .box img{width:100%;height:100%;border-radius:22%;display:block}
+  .box .m{position:absolute;inset:12%;border:2px dashed #fff;opacity:.9}
+  table{border-collapse:collapse;width:100%;margin-top:12px;font-size:.92rem}
+  td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:.8rem}
+  table.gp i{display:inline-block;width:16px;height:16px;border-radius:5px;border:1px solid rgba(127,127,127,.4);vertical-align:-3px;margin-right:7px}
+  .shapes{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .s-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;max-width:230px;font-size:.9rem}
+  .s-pill{display:inline-block;padding:10px 22px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600}
+  .s-pill.g{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .s-chip{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:600;color:#a63a2b;background:rgba(232,96,76,.15);border:1px solid rgba(232,96,76,.4)}
+  @media (prefers-color-scheme:dark){.s-chip{color:#f4a89b}}
+  ul.q{list-style:none;padding:0;margin-top:12px;display:grid;gap:10px}
+  ul.q li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;max-width:72ch}
+  ul.q b{display:block;margin-bottom:2px}
+  .quote{border-left:4px solid var(--accent);padding:6px 14px;margin-top:12px;max-width:62ch;background:var(--card);border-radius:0 12px 12px 0}
+</style>
+<style>
+  .stamp{margin-top:10px;font-size:.92rem;color:var(--muted)}.stamp b{color:var(--text)}
+  .news{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-top:18px;max-width:72ch}
+  .news ul{margin:8px 0 0;padding-left:18px}.news li{margin:3px 0;font-size:.92rem}
+  pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow:auto;margin-top:12px;font-size:.82rem;line-height:1.5}
+  pre code{background:none;padding:0}
+  main ul,main ol{margin:10px 0 0 22px;max-width:72ch}main li{margin:4px 0}
+  main p{margin-top:10px}main a{color:var(--accent)}
+  .md{overflow-wrap:anywhere}.md table{display:block;overflow-x:auto}
+  .hub{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:18px}
+  .hub a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--text)}
+  .hub a b{display:block;font-size:1.02rem}.hub a span{display:block;color:var(--muted);font-size:.86rem;margin-top:4px}
+  .hub a:hover{border-color:var(--accent)}
+</style></head><body><main class="md">
+<p class="note"><a href="./">← Ressources pour les apps</a></p>
+<h1>Guide : régler la page de ton app sur panamedev.fr</h1><p class="stamp">Dernière modification : <b>22 décembre 2026</b></p><div class="news"><b>Derniers changements</b><ul><li><b>22 décembre 2026</b> · NASFlix Player</li><li><b>22 décembre 2026</b> · Guide des apps et page des ressources</li><li><b>16 décembre 2026</b> · Fiches déposées par chaque app</li><li><b>14 décembre 2026</b> · Open Page</li><li><b>11 décembre 2026</b> · Boutons d&#x27;accès standard</li><li><b>8 décembre 2026</b> · Une seule mention, avec modération</li></ul><p class="note">Le détail complet est dans le journal de <code>CHARTE.md</code> (section 8).</p></div>
+<div class="quote"><b>Pour Claude</b> : ce guide explique comment la conversation d&#x27;une app règle <b>sa propre page</b> du site vitrine <a href="https://panamedev.fr">https://panamedev.fr</a>, sans toucher au dépôt <code>showroom</code>. La référence complète est <code>CHARTE.md</code> (sections 14 et 15) ; ce guide est le mode d&#x27;emploi pas à pas. <b>Relis-le au début de toute tâche qui change le nom, le type, la couleur, les fonctionnalités, les liens, l&#x27;icône, les captures ou la confidentialité de l&#x27;app.</b></div>
+<p>Ces deux documents sont toujours à jour à cette adresse (la date de dernière modification est en haut de la page) :</p>
+<ul><li>Page d&#x27;accueil des ressources : <a href="https://panamedev.fr/branding/">https://panamedev.fr/branding/</a></li><li>Charte : <a href="https://panamedev.fr/branding/CHARTE.md">https://panamedev.fr/branding/CHARTE.md</a> (version lisible : <a href="https://panamedev.fr/branding/charte-paname-dev.html">https://panamedev.fr/branding/charte-paname-dev.html</a>)</li><li>Ce guide : <a href="https://panamedev.fr/branding/GUIDE-APPS.md">https://panamedev.fr/branding/GUIDE-APPS.md</a> (version lisible : <a href="https://panamedev.fr/branding/guide-apps.html">https://panamedev.fr/branding/guide-apps.html</a>)</li></ul>
+<h2>En 5 minutes</h2>
+<ol><li>Dans le dépôt de l&#x27;app, crée un dossier <b><code>showroom/</code></b> avec trois choses : <code>app.json</code> (la fiche), <code>icon.png</code> (l&#x27;icône 512 × 512) et <code>shots/</code> (les captures).</li><li>Remplis <code>app.json</code> avec l&#x27;exemple ci-dessous.</li><li>Si l&#x27;app a une page de confidentialité, indique son chemin dans <code>privacy_page</code>.</li><li>Pousse. Le site relit la fiche <b>à chaque mise en ligne et chaque nuit</b> (vers 3 h) : tu n&#x27;as rien d&#x27;autre à faire.</li><li>Demande à Max de brancher l&#x27;app dans <code>data/sources.json</code> du dépôt <code>showroom</code> si ce n&#x27;est pas déjà fait (une ligne : le dépôt et la branche).</li></ol>
+<p>Une fiche <b>invalide</b> n&#x27;abîme rien : le site garde la version précédente, et l&#x27;erreur se lit dans le journal de l&#x27;action GitHub « Déploiement OVH » du dépôt <code>showroom</code>.</p>
+<h2>Ce que tu règles (et ce que tu ne règles pas)</h2>
+<table><tr><th>Tu règles</th><th>Champ</th></tr><tr><td>Le <b>nom</b></td><td><code>name</code> (40 caractères)</td></tr><tr><td>Le <b>type</b> (l&#x27;étiquette à côté de l&#x27;icône)</td><td><code>tag</code> (40) : « Productivité », « Windows », « Jeu »…</td></tr><tr><td>L&#x27;accroche et le texte de présentation</td><td><code>tagline</code> (120), <code>pitch</code> (300)</td></tr><tr><td>Les <b>couleurs</b></td><td><code>accent</code> (obligatoire, <code>#rrggbb</code>), <code>glow</code>, <code>tile</code>, <code>btn_text</code></td></tr><tr><td>Le <b>format</b> des captures</td><td><code>format</code> : <code>phone</code>, <code>window</code> ou <code>duo</code></td></tr><tr><td>Les <b>tags</b> (pastilles)</td><td><code>chips</code> : 4 au plus, 30 caractères</td></tr><tr><td>Les <b>fonctionnalités</b></td><td><code>features</code> : de 1 à 8, avec <code>title</code> (60), <code>text</code> (300), <code>hint</code> (160)</td></tr><tr><td>Les <b>boutons</b></td><td><code>links</code> : 4 au plus (voir plus bas)</td></tr><tr><td>Les liens légaux externes</td><td><code>legal</code> : 3 au plus</td></tr><tr><td>La page de confidentialité</td><td><code>privacy_page</code></td></tr><tr><td>L&#x27;icône et les captures</td><td><code>icon.png</code>, <code>shots/</code></td></tr></table>
+<p>Tu ne règles <b>pas</b> : l&#x27;ordre des apps sur le site, les décors dessinés des maquettes, la charte elle-même. Ces points se demandent à Max, qui les change dans le dépôt <code>showroom</code>.</p>
+<h2>Exemple complet de <code>showroom/app.json</code></h2>
+<pre><code>{
+  &quot;slug&quot;: &quot;mon-app&quot;,
+  &quot;name&quot;: &quot;Mon App&quot;,
+  &quot;tag&quot;: &quot;Productivité&quot;,
+  &quot;tagline&quot;: &quot;Une phrase qui dit ce que fait l&#x27;app.&quot;,
+  &quot;pitch&quot;: &quot;Deux phrases au plus : pour qui, et ce que ça change.&quot;,
+  &quot;accent&quot;: &quot;#0d7c72&quot;,
+  &quot;glow&quot;: &quot;#0fb5a6&quot;,
+  &quot;format&quot;: &quot;phone&quot;,
+  &quot;chips&quot;: [&quot;Android&quot;, &quot;Gratuit&quot;],
+  &quot;hero_hint&quot;: &quot;L&#x27;écran d&#x27;accueil de l&#x27;app&quot;,
+  &quot;icon&quot;: &quot;icon.png&quot;,
+  &quot;links&quot;: [
+    { &quot;kind&quot;: &quot;web&quot;, &quot;url&quot;: &quot;https://mon-app.panamedev.fr/&quot; },
+    { &quot;kind&quot;: &quot;play&quot;, &quot;url&quot;: &quot;https://play.google.com/store/apps/details?id=fr.panamedev.monapp&quot; }
+  ],
+  &quot;legal&quot;: [],
+  &quot;privacy_page&quot;: &quot;public/confidentialite.html&quot;,
+  &quot;features&quot;: [
+    { &quot;title&quot;: &quot;Première fonction&quot;, &quot;text&quot;: &quot;Ce qu&#x27;elle fait, en une ou deux phrases.&quot;, &quot;hint&quot;: &quot;L&#x27;écran qui la montre&quot; },
+    { &quot;title&quot;: &quot;Deuxième fonction&quot;, &quot;text&quot;: &quot;Ce qu&#x27;elle fait.&quot;, &quot;hint&quot;: &quot;L&#x27;écran qui la montre&quot; }
+  ],
+  &quot;shots&quot;: [&quot;01-light.jpg&quot;, &quot;01-dark.jpg&quot;, &quot;02-light.jpg&quot;, &quot;02-dark.jpg&quot;, &quot;03-light.jpg&quot;, &quot;03-dark.jpg&quot;]
+}</code></pre>
+<p>Règles : <code>slug</code> ne change <b>jamais</b> ; les couleurs s&#x27;écrivent <code>#rrggbb</code> ; <code>accent</code> est la couleur de l&#x27;app <b>dans la palette de la charte</b> (section 3 bis) ; <code>hint</code> décrit la capture attendue (il s&#x27;affiche tant qu&#x27;elle manque).</p>
+<h2>Les boutons d&#x27;accès (<code>links</code>)</h2>
+<p>Un bouton par façon d&#x27;obtenir l&#x27;app, toujours le même dessin. Ne mets <b>que</b> ce qui est vrai et confirmé.</p>
+<table><tr><th>Pour</th><th>À écrire</th></tr><tr><td>Une <b>web-app</b> (lien direct)</td><td><code>{ &quot;kind&quot;: &quot;web&quot;, &quot;url&quot;: &quot;<a href="https://…&quot">https://…&quot</a>; }</code></td></tr><tr><td>Une <b>app Android</b> (fiche Google Play)</td><td><code>{ &quot;kind&quot;: &quot;play&quot;, &quot;url&quot;: &quot;<a href="https://play.google.com/store/apps/details?id=…&quot">https://play.google.com/store/apps/details?id=…&quot</a>; }</code></td></tr><tr><td>Une <b>bêta Android</b> (test fermé)</td><td><code>{ &quot;kind&quot;: &quot;beta&quot;, &quot;url&quot;: &quot;&lt;lien d&#x27;inscription au test&gt;&quot; }</code></td></tr><tr><td>Une <b>app Windows</b> (téléchargement direct)</td><td><code>{ &quot;kind&quot;: &quot;windows&quot;, &quot;github&quot;: &quot;MaxPyroli/ton-depot&quot;, &quot;file&quot;: &quot;App-Setup.exe&quot; }</code></td></tr><tr><td>Une 2ᵉ version Windows (ARM64…)</td><td>idem, avec <code>&quot;secondary&quot;: true</code>, <code>&quot;arch&quot;: &quot;ARM64&quot;</code>, <code>&quot;label&quot;: &quot;Version ARM64&quot;</code></td></tr><tr><td>Un lien discret (code source, outil d&#x27;origine)</td><td><code>{ &quot;kind&quot;: &quot;project&quot;, &quot;label&quot;: &quot;Code source&quot;, &quot;url&quot;: &quot;<a href="https://…&quot">https://…&quot</a>; }</code></td></tr></table>
+<ul><li><b>Téléchargement Windows</b> : le bouton pointe vers la <b>dernière release</b> GitHub et le fichier part tout de suite, sans ouvrir de page. La version et la taille sont lues sur la release. Donne <code>file</code> = le nom <b>exact</b> du fichier de la release, identique d&#x27;une version à l&#x27;autre (ex. <code>OpenPage-Setup-x64.exe</code>). Le dépôt doit être public.</li><li>Un bouton <b>sans lien</b> ou avec <code>&quot;soon&quot;: true</code> s&#x27;affiche grisé « Bientôt » : à n&#x27;utiliser que si Max le demande.</li><li>Les <code>url</code> commencent toujours par <code>https://</code>.</li></ul>
+<h2>Les captures (<code>shots/</code>)</h2>
+<ul><li><b>Un emplacement de plus que de fonctionnalités</b> : le n° <b>01</b> est la vue d&#x27;ensemble, puis le n° 02 pour la 1ʳᵉ fonctionnalité, etc. Pour <i>N</i> fonctionnalités, il faut <b>1 + N</b> captures. Un emplacement sans capture affiche « Capture à ajouter » sur le site public.</li><li>Noms : <code>01-light.jpg</code> et <code>01-dark.jpg</code> (clair et sombre), <code>02-light.jpg</code>… Une seule image <code>01.jpg</code> sert aux deux thèmes. JPG, PNG ou WebP, <b>2,5 Mo au plus</b> chacune.</li><li>Format <code>duo</code> (bureau + mobile) : <code>01-desktop-light.jpg</code>, <code>01-desktop-dark.jpg</code>, <code>01-mobile-light.jpg</code>, <code>01-mobile-dark.jpg</code>.</li><li>Chaque nom de fichier doit aussi figurer dans la liste <code>shots</code> de <code>app.json</code>.</li><li>Formats d&#x27;image : <code>phone</code> = portrait ; <code>window</code> = fenêtre de bureau en 16:10 environ ; <code>duo</code> = les deux.</li><li>Pas de données personnelles, de vrais noms ni de clés dans les captures.</li></ul>
+<h2>La confidentialité</h2>
+<p>Toute app a une page de confidentialité. Deux façons de la relier :</p>
+<ul><li><b>Recommandé</b> : <code>&quot;privacy_page&quot;: &quot;public/confidentialite.html&quot;</code> (chemin d&#x27;un <code>.html</code> <b>depuis la racine du dépôt</b>, 100 Ko au plus). Le site la republie tout seul sur <code><a href="https://panamedev.fr/legal/&lt;slug&gt;.html">https://panamedev.fr/legal/&lt;slug&gt;.html</a></code> et le bouton « Politique de confidentialité » pointe dessus. Plus aucune copie à tenir à jour.</li><li>Ou un lien externe dans <code>legal</code> : <code>{ &quot;label&quot;: &quot;Politique de confidentialité&quot;, &quot;url&quot;: &quot;<a href="https://…&quot">https://…&quot</a>; }</code>.</li></ul>
+<p>L&#x27;absence de publicité et de pistage se dit <b>uniquement</b> dans cette page (jamais comme slogan ailleurs).</p>
+<h2>L&#x27;icône</h2>
+<p><code>showroom/icon.png</code> : PNG, 512 × 512, coins arrondis transparents, moins de 1 Mo.</p>
+<h2>Les erreurs fréquentes</h2>
+<ul><li><code>slug</code> modifié → la fiche est refusée.</li><li>Couleur écrite autrement que <code>#rrggbb</code> → refusée.</li><li><code>url</code> en <code>http://</code> ou sans protocole → refusée.</li><li>Une capture listée dans <code>shots</code> mais absente du dossier → signalée dans le journal, l&#x27;emplacement reste vide.</li><li>Moins de captures que de fonctionnalités + 1 → un emplacement vide « Capture à ajouter ».</li><li>Un texte trop long (voir les limites plus haut) → fiche refusée.</li><li>Un dépôt <b>privé</b> n&#x27;est lu que si Max a ajouté le jeton <code>SHOWROOM_TOKEN</code> ; sinon la fiche du site reste l&#x27;ancienne.</li></ul>
+<h2>Écarts à la charte</h2>
+<p>Si l&#x27;app s&#x27;écarte de la charte (une couleur d&#x27;accent hors palette, par exemple), c&#x27;est possible <b>si c&#x27;est voulu</b> : dis-le à Max, qui le fait noter dans la charte (section 7). Ne corrige jamais en silence, et ne cache jamais un écart.</p>
+<h2>Comment savoir si la charte ou ce guide ont changé ?</h2>
+<p>La page <a href="https://panamedev.fr/branding/">https://panamedev.fr/branding/</a> affiche la <b>date de dernière modification</b> de chaque document et la liste des <b>derniers changements</b>. Relis la charte au début de chaque tâche qui touche à l&#x27;interface, aux textes, aux pages légales, au README ou au store.</p>
+</main></body></html>

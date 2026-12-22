@@ -24,7 +24,8 @@ for name in ("index.html", "style.css", "main.js"):
     shutil.copy(ROOT / name, SITE / name)
 shutil.copytree(ROOT / "assets", SITE / "assets", ignore=shutil.ignore_patterns(".gitkeep"))
 (SITE / "branding").mkdir()
-shutil.copy(ROOT / "branding" / "charte-paname-dev.html", SITE / "branding" / "charte-paname-dev.html")
+for f in ("index.html", "charte-paname-dev.html", "guide-apps.html", "CHARTE.md", "GUIDE-APPS.md"):
+    shutil.copy(ROOT / "branding" / f, SITE / "branding" / f)
 shutil.copytree(ROOT / "legal", SITE / "legal")
 for page in sorted((ROOT / "assets" / "remote").glob("*/confidentialite.html")):   # pages de confidentialité déposées par les apps
     shutil.copy(page, SITE / "legal" / f"{page.parent.name}.html")

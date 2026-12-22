@@ -24,6 +24,8 @@ jobs:
       HAS_SFTP: ${{ secrets.SFTP_HOST != '' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0     # historique complet : sert aux dates « dernière modification » des pages de ressources
 
       - name: Assembler le site
         if: env.HAS_FTP == 'true' || env.HAS_SFTP == 'true'
