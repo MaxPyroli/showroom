@@ -16,6 +16,10 @@
     },
     "urbasim": {
       "repo": "MaxPyroli/UrbasimGame"
+    },
+    "nasflix-player": {
+      "repo": "MaxPyroli/nasflix-player",
+      "branch": "main"
     }
   }
 }
