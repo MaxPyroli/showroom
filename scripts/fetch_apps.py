@@ -172,6 +172,13 @@ def fetch(slug, src):
         else:
             page_dir.mkdir(parents=True)
             (page_dir / "confidentialite.html").write_bytes(page)
+    # emplacements de capture : 1 (vue d'ensemble) + 1 par fonctionnalité ; ceux sans capture affichent « Capture à ajouter »
+    have = {Path(x).stem for x in card["shots"]}
+    stems = (lambda n: [f"{n:02d}-{v}" for v in ("desktop", "mobile")]) if card["format"] == "duo" else (lambda n: [f"{n:02d}"])
+    missing = [f"{n:02d}" for n in range(1, len(card["features"]) + 2)
+               if not all(any(st == x or st.startswith(x + "-") for st in have) for x in stems(n))]
+    if missing:
+        print(f"  ! {slug}: emplacements sans capture : {', '.join(missing)} (1 = vue d'ensemble, puis 1 par fonctionnalité)")
     card.pop("shots", None)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{slug}.json").write_text(json.dumps(card, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
