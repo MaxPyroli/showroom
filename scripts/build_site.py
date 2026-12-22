@@ -194,6 +194,7 @@ def section(app, index):
         <div class="chips reveal d3">{chips}</div>
         <div class="links reveal d3">{links}</div>
       </div>
+      <img class="alogo reveal d2" src="assets/img/{app['icon']}" alt="" loading="lazy">
     </header>
     <div class="car reveal d2" data-car tabindex="0" role="region" aria-roledescription="carrousel" aria-label="Fonctionnalités de {e(app['name'])}">
       <div class="track">
