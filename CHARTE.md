@@ -220,6 +220,7 @@ Du plus ancien au plus récent.
 - **Actualisation de la charte (2026-12-08)** : numéros de section décoratifs sans limite (plus « 01 à 06 »), état d'harmonisation signalé comme daté, section 9 complétée avec les animations actuelles du site, section 11 avec le repli de déploiement, nouvelle section 13 (identité visuelle du compte développeur). Pas encore refait (commits perdus lors d'un changement de session) : le dépôt des fiches par chaque app (`showroom/` dans le dépôt de l'app) et les liens de boutique et de téléchargement.
 - **Une seule mention, avec modération (2026-12-08)** : la formule devient **« Codé par Claude, pensé par Paname Dev »**, à la place des deux versions (longue et courte). Elle remplace aussi, comme « chose à mettre partout », le slogan retiré le 2026-12-07 : mais **à quelques endroits seulement** (à propos, pied de page, README, description du store), jamais à chaque écran. Appliquée au site vitrine et à Tool Proj ; les autres apps doivent la reprendre.
 - **NASFlix Player (2026-12-22)** : app branchée sur sa fiche `showroom/` (`MaxPyroli/nasflix-player`, branche `main`). Elle **garde un accent rouge `#ff2d3d`** : écart assumé à la charte (le rouge y est normalement réservé aux problèmes), décidé par l'auteur ; le vérificateur de palette ne le compte pas. Les autres règles de la charte s'appliquent.
+- **Tout est sauvegardé sur GitHub (2026-12-23)** : chaque app a son dépôt avec tout le code et tout ce qui sert à Claude, poussé à la fin de chaque tâche (section 16).
 - **Priorité au store (2026-12-23)** : quand une app a un lien Google Play ou Microsoft Store, ce bouton est le principal ; les autres sont plus petits, en dessous (section 14).
 - **Bouton Microsoft Store (2026-12-22)** : type `msstore` (« Microsoft Store · Windows ») ; tout lien vers `apps.microsoft.com` prend automatiquement ce bouton (section 14).
 - **Logo à la place du numéro (2026-12-22)** : sur le site, le grand numéro (01, 02…) à côté de chaque app est remplacé par son logo, avec une ombre à sa couleur.
@@ -275,6 +276,7 @@ La page d'accueil des ressources est **https://panamedev.fr/branding/** (charte,
 - La charte commune est publiée à une adresse stable, toujours à jour : **https://panamedev.fr/branding/CHARTE.md** (page d'accueil des ressources, avec la date de dernière modification et les derniers changements : https://panamedev.fr/branding/). Le mode d'emploi pour régler la page de l'app est **https://panamedev.fr/branding/GUIDE-APPS.md**. La lire au début d'une tâche qui touche à l'interface, aux textes, aux pages légales, au README ou au store.
 - Identité à utiliser telle quelle : éditeur « Paname Dev », contact `contact@panamedev.fr`, copyright `© 2026 Paname Dev`, mention « Codé par Claude, pensé par Paname Dev » (formule unique, à quelques endroits « signature » seulement : à propos, pied de page, README, description du store). **Pas de slogan « sans pub, sans pistage »** dans l'interface, les pieds de page, les fiches, les badges ni les README : l'absence de pub et de pistage se dit **seulement dans la page de confidentialité** (et la déclaration « Sécurité des données » du store). Ne pas écrire « données chez toi » ni « hors-ligne » sauf si c'est exact pour l'app. Aucune requête vers un tiers pour afficher l'app : polices, bibliothèques et scripts hébergés avec l'app ; les services nécessaires (cartes, API, base de données) sont nommés dans la page de confidentialité. Toute app a une page de confidentialité, un seul nom partout et une mention de conception exacte.
 - **Vitrine** : le dossier `showroom/` du dépôt de l'app (`app.json`, `icon.png`, `shots/`, `privacy_page`) règle la page de l'app sur https://panamedev.fr : le site le relit à chaque mise en ligne et chaque nuit. Le tenir à jour quand le nom, le type, la couleur, les fonctionnalités, les liens (site, Google Play, bêta, téléchargement), l'icône, les captures ou la page de confidentialité changent. Mode d'emploi : `showroom/LISEZMOI.md` et section 15 de la charte (`MaxPyroli/showroom`). Fiche invalide = le site garde la version précédente.
+- **Sauvegarde** : tout le code et tout ce qui sert à Claude (`CLAUDE.md`, `.claude/`, décisions, docs, visuels) vit dans le dépôt GitHub de l'app ; *commit* et *push* à la fin de chaque tâche ; jamais de secrets ni de clés de signature dans le dépôt (section 16).
 - Si l'app s'écarte de la charte, le signaler à l'utilisateur au lieu de corriger en silence ; si une décision de design est prise dans l'app, la rappeler à l'utilisateur à la fin pour qu'il la fasse noter dans la charte (section 8) depuis la conversation du showroom : une conversation d'app ne modifie pas ce dépôt.
 ```
 
@@ -342,3 +344,21 @@ Chaque conversation d'app peut régler **sa propre page** du site (nom, type, co
 **Sécurité et garde-fous** : le site ne lit que `showroom/` (et la page de confidentialité citée), jamais de code. Fiche **invalide** (champ manquant, couleur mal écrite, lien non https, fichier trop gros) = **on garde la version précédente** et le site ne casse pas ; l'erreur est lisible dans le journal de l'action GitHub. Les textes sont échappés, les liens doivent être en `https://`. Dépôt d'app **privé** : le site ne peut le lire qu'avec un secret GitHub `SHOWROOM_TOKEN` (jeton en lecture seule, à créer par l'utilisateur, jamais dans une conversation) ; sinon la fiche locale est gardée.
 
 **Ce que l'app ne règle pas** : l'ordre des apps sur le site, les décors dessinés du site, la charte elle-même (ce dépôt). Une décision de design prise dans l'app se rappelle à l'utilisateur pour qu'il la fasse noter ici.
+
+## 16. Sauvegarde sur GitHub (obligatoire pour chaque app)
+
+**Rien ne doit exister seulement dans une conversation ou sur un PC.** Chaque app a **son dépôt GitHub** (privé si on veut), et il contient tout ce qu'il faut pour la reprendre de zéro, avec une autre conversation de Claude ou sur une autre machine.
+
+**Dans le dépôt**
+- Tout le **code**, les scripts de construction et les fichiers de configuration (sans les secrets).
+- Tout ce qui sert à **Claude** : `CLAUDE.md` / `AGENTS.md`, le dossier `.claude/` (skills, réglages partagés ; jamais `settings.local.json`).
+- Les **décisions** prises en conversation : une conversation se perd, ce qui compte s'écrit dans `CLAUDE.md` (ou `docs/`).
+- La **documentation** (README, notes, guides), les **maquettes et prototypes** gardés de côté.
+- Les **sources des visuels** (icône, captures, fichiers du store) et le dossier `showroom/`.
+- La page de confidentialité.
+
+**Jamais dans le dépôt** : mots de passe, clés et jetons, fichiers `.env`, clés de signature (`*.jks`, `*.keystore`, `*.pfx`), données des utilisateurs. Les lister dans `.gitignore`, et **garder les clés de signature en lieu sûr ailleurs** (les perdre peut empêcher de mettre à jour l'app sur un store).
+
+**Quand** : *commit* **et** *push* à la fin de chaque tâche, sans attendre la fin de la journée. Une session cloud est effacée après un moment d'inactivité : un travail non poussé est perdu. Si le push échoue (droits GitHub), le dire tout de suite et remettre à l'auteur une sauvegarde (patch), puis pousser dès que possible.
+
+**App sans dépôt** (au 2026-12-23 : Desk Mail et Near Pass, seulement une page de confidentialité en ligne) : créer le dépôt et y déposer le code dès que possible.
