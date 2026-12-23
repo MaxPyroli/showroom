@@ -326,7 +326,7 @@ Chaque app a **un bouton d'accès du même type que sa plateforme**, toujours le
 
 Chaque conversation d'app peut régler **sa propre page** du site (nom, type, couleurs, textes, captures, boutons, confidentialité) **sans toucher à ce dépôt** : elle tient à jour un dossier `showroom/` dans le dépôt de son app. Le site le relit à **chaque mise en ligne et chaque nuit** (≈ 3 h). Rien à publier à la main.
 
-**Branchement (ici, une fois par app)** : une ligne dans `data/sources.json` : `"slug": {"repo": "compte/dépôt", "branch": "…"}` (branche facultative = branche par défaut). Branchées aujourd'hui : `tool-proj`, `open-page`, `grand-paname`, `scoreboard`, `urbasim`, `nasflix-player` (branche `main`). Score Board (`Score-Board`) et UrbaSim (`UrbasimGame`) sont branchées aussi. Desk Mail et Near Pass n'ont pas de dépôt d'app : leurs dépôts `panamail-pages` et `nearpass-site` ne servent que de pages de confidentialité (liens dans `data/apps.json`), leur fiche reste celle de `data/apps.json`. Tant qu'une app n'a pas de dossier `showroom/`, sa fiche reste celle de `data/apps.json`.
+**Branchement (ici, une fois par app)** : une ligne dans `data/sources.json` : `"slug": {"repo": "compte/dépôt", "branch": "…"}` (branche facultative = branche par défaut). Branchées aujourd'hui : `tool-proj`, `open-page`, `grand-paname`, `scoreboard`, `urbasim`, `nasflix-player` (branche `main`). Score Board (`Score-Board`) et UrbaSim (`UrbasimGame`) sont branchées aussi. Desk Mail (`desk-mail`) et Near Pass (`near-pass`) sont branchées aussi, mais leurs dépôts sont **privés** : sans le secret `SHOWROOM_TOKEN`, leur fiche reste celle de `data/apps.json`. Tant qu'une app n'a pas de dossier `showroom/`, sa fiche reste celle de `data/apps.json`.
 
 **Contenu du dossier `showroom/` dans le dépôt de l'app**
 
@@ -361,4 +361,4 @@ Chaque conversation d'app peut régler **sa propre page** du site (nom, type, co
 
 **Quand** : *commit* **et** *push* à la fin de chaque tâche, sans attendre la fin de la journée. Une session cloud est effacée après un moment d'inactivité : un travail non poussé est perdu. Si le push échoue (droits GitHub), le dire tout de suite et remettre à l'auteur une sauvegarde (patch), puis pousser dès que possible.
 
-**App sans dépôt** (au 2026-12-23 : Desk Mail et Near Pass, seulement une page de confidentialité en ligne) : créer le dépôt et y déposer le code dès que possible.
+**État au 2026-12-23** : toutes les apps ont leur dépôt. Ceux de Desk Mail et Near Pass sont **privés** : le site ne lit leur dossier `showroom/` qu'avec le secret `SHOWROOM_TOKEN` (section 15).

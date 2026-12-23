@@ -20,6 +20,12 @@
     "nasflix-player": {
       "repo": "MaxPyroli/nasflix-player",
       "branch": "main"
+    },
+    "desk-mail": {
+      "repo": "MaxPyroli/desk-mail"
+    },
+    "near-pass": {
+      "repo": "MaxPyroli/near-pass"
     }
   }
 }
